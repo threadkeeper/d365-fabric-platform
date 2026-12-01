@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 730" width="1380" height="730" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <rect width="1380" height="730" fill="#FFFFFF" rx="10"/>
+
+  <!-- Title -->
+  <text x="28" y="38" font-size="21" font-weight="700" fill="#1B2A4A">D365 (1/5 Active) + Fabric Link + OneLake (5/5 Complete History) — Simple Data Flow</text>
+  <text x="28" y="62" font-size="13" fill="#4A5568">Keep only 20% (Active + &lt;=90d grace) in Dataverse DB; preserve 100% (5/5) durably in OneLake with zero ADLS Gen2 / Synapse Spark and provable zero data loss.</text>
+
+  <!-- 0. Legacy On-Prem -->
+  <rect x="28" y="250" width="215" height="175" rx="12" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="135" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">0. Legacy On-Premises</text>
+  <text x="135" y="308" text-anchor="middle" font-size="13" fill="#374151">Dynamics CRM + F&amp;O SQL</text>
+  <text x="135" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">5/5 = 100% History</text>
+  <text x="135" y="368" text-anchor="middle" font-size="12" fill="#4B5563">(5,000 demo policies</text>
+  <text x="135" y="388" text-anchor="middle" font-size="12" fill="#4B5563">or e.g. 15 TB enterprise)</text>
+
+  <!-- 1. Dynamics 365 / Dataverse -->
+  <rect x="335" y="95" width="265" height="155" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="467" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Dynamics 365 / Dataverse</text>
+  <text x="467" y="144" text-anchor="middle" font-size="12" font-style="italic" fill="#1D4ED8">Operational Hot Tier (1/5)</text>
+  <text x="355" y="174" font-size="12" fill="#1E3A8A">• demo_policy (Track Changes ON)</text>
+  <text x="355" y="194" font-size="12" fill="#1E3A8A">• demo_policyevent (1:N cascade)</text>
+  <text x="355" y="214" font-size="12" fill="#1E3A8A">• Active + 0–90d Grace Only</text>
+  <text x="355" y="234" font-size="12" font-weight="700" fill="#1E3A8A">  (1,000 -&gt; 900 policies post-purge)</text>
+
+  <!-- Microsoft Fabric / OneLake Container -->
+  <rect x="335" y="295" width="735" height="405" rx="14" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
+  <text x="353" y="322" font-size="14" font-weight="700" fill="#115E59">Microsoft Fabric / OneLake (Single-Copy 5/5 Platform — No ADLS Gen2 / No Synapse Spark)</text>
+
+  <!-- Fabric Link Shortcuts -->
+  <rect x="358" y="345" width="235" height="105" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="475" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#134E4A">Native Link to Fabric</text>
+  <text x="475" y="392" text-anchor="middle" font-size="12" fill="#115E59">Zero-Copy OneLake Shortcuts</text>
+  <text x="374" y="416" font-size="11.5" fill="#134E4A">• shortcut_dv_demo_policy</text>
+  <text x="374" y="434" font-size="11.5" fill="#134E4A">• shortcut_dv_demo_policyevent</text>
+
+  <!-- Bronze 4/5 -->
+  <rect x="358" y="478" width="235" height="110" rx="10" fill="#D1FAE5" stroke="#047857" stroke-width="1.8"/>
+  <text x="475" y="505" text-anchor="middle" font-size="13" font-weight="700" fill="#064E3B">Bronze Legacy History (4/5)</text>
+  <text x="475" y="527" text-anchor="middle" font-size="12" fill="#065F46">bronze_legacy_policies_4of5</text>
+  <text x="475" y="547" text-anchor="middle" font-size="12" fill="#065F46">(4,000 historical policies &gt;90d)</text>
+  <text x="475" y="570" text-anchor="middle" font-size="11.5" font-style="italic" fill="#047857">Never touches Dataverse DB</text>
+
+  <!-- Unified 5/5 -->
+  <rect x="690" y="355" width="250" height="150" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="815" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350F">Unified 5/5 Lakehouse</text>
+  <text x="815" y="400" text-anchor="middle" font-size="12" fill="#92400E">(lh_policy_unified)</text>
+  <text x="708" y="426" font-size="12" fill="#78350F">• silver_policies_5of5 (MERGE)</text>
+  <text x="708" y="446" font-size="12" fill="#78350F">• gold_policies_unified (5,000)</text>
+  <text x="708" y="466" font-size="12" fill="#78350F">• gold_footprint_metrics</text>
+  <text x="815" y="492" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B45309">No Purge Delete Propagation</text>
+
+  <!-- 90-Day Cold Archive + Audit Gate -->
+  <rect x="690" y="555" width="250" height="118" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="815" y="582" text-anchor="middle" font-size="13" font-weight="700" fill="#7F1D1D">90-Day Archive &amp; Audit Gate</text>
+  <text x="708" y="606" font-size="12" fill="#7F1D1D">• archive_policies_cold (&gt;90d)</text>
+  <text x="708" y="626" font-size="12" fill="#7F1D1D">• archive_audit_ledger (SHA-256)</text>
+  <text x="708" y="646" font-size="11.5" font-weight="700" fill="#B91C1C">• VERIFIED_READY_FOR_PURGE</text>
+
+  <!-- Right Column Consumers -->
+  <rect x="1125" y="125" width="230" height="95" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="1240" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">D365 Virtual Table (Optional)</text>
+  <text x="1240" y="176" text-anchor="middle" font-size="12" fill="#1E40AF">Read-Only &gt;90d Lookup</text>
+  <text x="1240" y="196" text-anchor="middle" font-size="12" fill="#1E40AF">Inside D365 ($0 Dataverse DB)</text>
+
+  <rect x="1125" y="340" width="230" height="90" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="1240" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">Power BI Direct Lake</text>
+  <text x="1240" y="390" text-anchor="middle" font-size="12" fill="#5B21B6">1/5 vs 5/5 Footprint KPIs,</text>
+  <text x="1240" y="408" text-anchor="middle" font-size="12" fill="#5B21B6">Sync Monitor &amp; Audit Trail</text>
+
+  <rect x="1125" y="465" width="230" height="90" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="1240" y="493" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">Division Workspaces</text>
+  <text x="1240" y="515" text-anchor="middle" font-size="12" fill="#5B21B6">Zero-Copy OneLake Shortcuts</text>
+  <text x="1240" y="533" text-anchor="middle" font-size="12" fill="#5B21B6">(Storage Billed Once)</text>
+
+  <!-- Arrow 1: On-Prem -> Dataverse -->
+  <path d="M 135 250 L 135 172 L 332 172" fill="none" stroke="#1D4ED8" stroke-width="2.6" marker-end="url(#arrow-blue)"/>
+  <rect x="155" y="142" width="162" height="36" rx="4" fill="#FFFFFF"/>
+  <text x="236" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">1. Migrate 1/5 Active</text>
+  <text x="236" y="172" text-anchor="middle" font-size="10.5" fill="#1D4ED8">(OP2OL / ADF Upsert)</text>
+
+  <!-- Arrow 2: On-Prem -> Bronze 4/5 -->
+  <path d="M 135 425 L 135 533 L 355 533" fill="none" stroke="#047857" stroke-width="2.6" marker-end="url(#arrow-green)"/>
+  <rect x="148" y="503" width="175" height="36" rx="4" fill="#FFFFFF"/>
+  <text x="235" y="518" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064E3B">2. Migrate 4/5 Direct</text>
+  <text x="235" y="533" text-anchor="middle" font-size="10.5" fill="#047857">(SQL Mirroring / Copy Job)</text>
+
+  <!-- Arrow 3: Dataverse -> Fabric Link -->
+  <path d="M 467 250 L 467 342" fill="none" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arrow-teal)"/>
+  <rect x="476" y="264" width="160" height="32" rx="4" fill="#FFFFFF"/>
+  <text x="482" y="278" font-size="11.5" font-weight="700" fill="#134E4A">3. Native Fabric Link</text>
+  <text x="482" y="292" font-size="10.5" fill="#0D9488">(Delta Parquet + CDF)</text>
+
+  <!-- Arrow 4a: Shortcuts -> Unified -->
+  <path d="M 593 397 L 687 397" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <text x="640" y="380" text-anchor="middle" font-size="11" font-weight="700" fill="#78350F">4. Delta</text>
+  <text x="640" y="393" text-anchor="middle" font-size="11" font-weight="700" fill="#78350F">MERGE</text>
+
+  <!-- Arrow 4b: Bronze -> Unified -->
+  <path d="M 593 533 L 642 533 L 642 465 L 687 465" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="640" y="550" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065F46">Initial 4/5</text>
+
+  <!-- Arrow 5a: Unified -> Archive -->
+  <path d="M 815 505 L 815 552" fill="none" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <text x="824" y="527" font-size="11" font-weight="700" fill="#7F1D1D">5a. Archive &amp; SHA-256</text>
+  <text x="824" y="541" font-size="10.5" fill="#B91C1C">(Expired &gt; 90 days)</text>
+
+  <!-- Arrow 5b: Verified Archive -> Safe Purge Dataverse -->
+  <path d="M 940 614 L 1030 614 L 1030 172 L 603 172" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <rect x="688" y="138" width="248" height="40" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="812" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">5b. Safe Verified Purge (Dry-Run Default)</text>
+  <text x="812" y="170" text-anchor="middle" font-size="10.5" fill="#B91C1C">Only after SHA-256 match; 0% data loss</text>
+
+  <!-- Consumers Arrows -->
+  <path d="M 940 385 L 1122 385" fill="none" stroke="#6D28D9" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <text x="1082" y="378" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4C1D95">Direct Lake</text>
+
+  <path d="M 940 465 L 1085 465 L 1085 510 L 1122 510" fill="none" stroke="#6D28D9" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <text x="1085" y="458" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4C1D95">Shortcut</text>
+
+  <path d="M 940 420 L 995 420 L 995 232 L 1240 232 L 1240 223" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <text x="1152" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E40AF">Read-Only Lookup</text>
+</svg>

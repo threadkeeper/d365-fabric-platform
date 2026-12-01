@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 812" width="1480" height="812" role="img" aria-label="Diagram 1: Initial Data Take-On — Splitting Legacy 5/5 History into 1/5 Operational D365 and 4/5 Direct OneLake">
+  <defs>
+    <style>
+      .font { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #FFFFFF; }
+      .sub { font-size: 12.5px; fill: #CFE3F7; }
+      .zone { font-size: 13px; font-weight: 700; }
+      .box-title { font-size: 13.5px; font-weight: 700; }
+      .box-sub { font-size: 11.5px; font-style: italic; }
+      .box-text { font-size: 11.8px; }
+      .edge-lbl { font-size: 11px; font-weight: 700; }
+      .edge-sub { font-size: 10.5px; }
+      .foot { font-size: 12px; fill: #1E293B; }
+    </style>
+    <linearGradient id="hdrGrad1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="65%" stop-color="#143660"/>
+      <stop offset="100%" stop-color="#005A9E"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#047857"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#D97706"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <rect width="1480" height="812" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="1440" height="74" rx="8" fill="url(#hdrGrad1)"/>
+  <rect x="20" y="86" width="1440" height="4" rx="2" fill="#50E6FF"/>
+  <text x="40" y="47" class="font title">Diagram 1: Initial Data Take-On — Splitting Legacy 5/5 History into 1/5 Operational D365 &amp; 4/5 Direct OneLake</text>
+  <text x="40" y="72" class="font sub">One-time migration pattern: Avoid loading 80% historical records into expensive Dataverse DB; route 4/5 history straight into OneLake while seeding only 1/5 active + ≤90d grace into D365.</text>
+
+  <!-- SOURCE LANE -->
+  <rect x="20" y="108" width="248" height="624" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="34" y="132" class="font zone" fill="#1E293B">SOURCE: Legacy On-Prem (5/5)</text>
+
+  <rect x="38" y="150" width="212" height="196" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+  <text x="144" y="178" text-anchor="middle" class="font box-title" fill="#0F172A">Legacy CRM / SQL Server</text>
+  <text x="144" y="200" text-anchor="middle" class="font box-text" fill="#334155">Full Historical Policy Store</text>
+  <text x="144" y="224" text-anchor="middle" class="font box-title" fill="#0B1F3A">5/5 = 100% Volume</text>
+  <text x="144" y="244" text-anchor="middle" class="font box-text" fill="#475569">(5,000 demo rows / ~15 TB scale)</text>
+  <line x1="56" y1="264" x2="232" y2="264" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="144" y="286" text-anchor="middle" class="font box-text" fill="#334155">Deterministic Split Rule:</text>
+  <text x="144" y="306" text-anchor="middle" class="font box-title" fill="#005A9E">end_date &lt; today − 90 days</text>
+  <text x="144" y="326" text-anchor="middle" class="font box-sub" fill="#64748B">Applied before migration</text>
+
+  <rect x="38" y="378" width="212" height="145" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="52" y="404" class="font box-title" fill="#1E3A8A">1/5 Operational Slice (20%)</text>
+  <text x="52" y="428" class="font box-text" fill="#1E3A8A">• Active policies (800)</text>
+  <text x="52" y="449" class="font box-text" fill="#1E3A8A">• Expired ≤ 90d grace (100)</text>
+  <text x="52" y="470" class="font box-text" fill="#1E3A8A">• Staged &gt;90d purge test (100)</text>
+  <text x="52" y="498" class="font edge-lbl" fill="#005A9E">→ Moves to Dynamics 365</text>
+
+  <rect x="38" y="550" width="212" height="156" rx="6" fill="#D1FAE5" stroke="#047857" stroke-width="1.8"/>
+  <text x="52" y="576" class="font box-title" fill="#064E3B">4/5 Historical Slice (80%)</text>
+  <text x="52" y="600" class="font box-text" fill="#064E3B">• Expired / Cancelled &gt; 90d</text>
+  <text x="52" y="621" class="font box-text" fill="#064E3B">• 4,000 historical policies</text>
+  <text x="52" y="644" class="font edge-lbl" fill="#047857">• Bypasses Dataverse DB!</text>
+  <text x="52" y="672" class="font edge-lbl" fill="#065F46">→ Direct to OneLake Bronze</text>
+
+  <!-- TOP ZONE: DYNAMICS 365 / DATAVERSE -->
+  <rect x="360" y="108" width="535" height="275" rx="8" fill="#EFF6FF" stroke="#0078D4" stroke-width="2"/>
+  <text x="376" y="132" class="font zone" fill="#0B1F3A">DYNAMICS 365 / DATAVERSE GOVERNANCE BOUNDARY (1/5 Hot Tier)</text>
+
+  <rect x="378" y="152" width="218" height="210" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="487" y="178" text-anchor="middle" class="font box-title" fill="#1E3A8A">Dataverse Live DB (OLTP)</text>
+  <text x="487" y="196" text-anchor="middle" class="font box-sub" fill="#3B82F6">Operational 1/5 Slice</text>
+  <line x1="394" y1="208" x2="580" y2="208" stroke="#DBEAFE" stroke-width="1"/>
+  <text x="392" y="230" class="font box-text" fill="#1E293B">• demo_policy (Track Changes)</text>
+  <text x="392" y="252" class="font box-text" fill="#1E293B">• demo_policyevent (Child)</text>
+  <text x="392" y="274" class="font box-text" fill="#1E293B">• Alternate key: policy_number</text>
+  <text x="392" y="296" class="font box-text" fill="#1E293B">• 1,000 policies initially</text>
+  <text x="392" y="322" class="font edge-lbl" fill="#1D4ED8">Lean OLTP DB = Fast CRM</text>
+  <text x="392" y="342" class="font edge-sub" fill="#475569">~80% DB cost avoided</text>
+
+  <rect x="642" y="152" width="236" height="210" rx="6" fill="#DBEAFE" stroke="#005A9E" stroke-width="2"/>
+  <text x="760" y="178" text-anchor="middle" class="font box-title" fill="#0B1F3A">D365 Internal Delta Store</text>
+  <text x="760" y="196" text-anchor="middle" class="font box-sub" fill="#005A9E">Dataverse-Managed OneLake Copy</text>
+  <line x1="658" y1="208" x2="862" y2="208" stroke="#93C5FD" stroke-width="1"/>
+  <text x="656" y="230" class="font box-text" fill="#0B1F3A">• Parquet + ACID _delta_log</text>
+  <text x="656" y="252" class="font box-text" fill="#0B1F3A">• Fast Fabric Low-Latency sync</text>
+  <text x="656" y="274" class="font box-text" fill="#0B1F3A">• Billed as &lt;Table&gt;-Analytics DB</text>
+  <text x="656" y="296" class="font box-text" fill="#0B1F3A">• ~5×–8× Delta compression</text>
+  <text x="656" y="322" class="font edge-lbl" fill="#005A9E">Scoped to 1/5 active tables only</text>
+  <text x="656" y="342" class="font edge-sub" fill="#1E3A8A">No ADLS Gen2 / No Spark ETL</text>
+
+  <!-- BOTTOM ZONE: MICROSOFT FABRIC / ONELAKE -->
+  <rect x="360" y="412" width="826" height="320" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
+  <text x="376" y="436" class="font zone" fill="#064E3B">MICROSOFT FABRIC / ONELAKE (Single-Copy 5/5 Unified Platform — Zero ADLS Gen2 / Zero Synapse Spark)</text>
+
+  <rect x="378" y="458" width="228" height="222" rx="6" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+  <text x="492" y="484" text-anchor="middle" class="font box-title" fill="#064E3B">Bronze Legacy History (4/5)</text>
+  <text x="492" y="504" text-anchor="middle" class="font box-sub" fill="#047857">bronze_legacy_policies_4of5</text>
+  <line x1="394" y1="516" x2="590" y2="516" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="392" y="538" class="font box-text" fill="#064E3B">• 4,000 historical policies (&gt;90d)</text>
+  <text x="392" y="560" class="font box-text" fill="#064E3B">• + child legacy events</text>
+  <text x="392" y="584" class="font box-text" fill="#064E3B">• SQL Server Mirroring:</text>
+  <text x="402" y="602" class="font edge-sub" fill="#065F46">Free compute + 1 TB/CU free</text>
+  <text x="392" y="624" class="font box-text" fill="#064E3B">• Or Copy Job (On-Prem GW)</text>
+  <text x="392" y="654" class="font edge-lbl" fill="#047857">Never touches Dataverse DB</text>
+
+  <rect x="642" y="458" width="236" height="170" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="760" y="484" text-anchor="middle" class="font box-title" fill="#134E4A">lh_dataverse_link (Managed)</text>
+  <text x="760" y="504" text-anchor="middle" class="font box-sub" fill="#0F766E">Zero-Copy OneLake Shortcuts</text>
+  <line x1="658" y1="516" x2="862" y2="516" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="656" y="538" class="font box-text" fill="#134E4A">• Virtual pointers to D365</text>
+  <text x="666" y="556" class="font box-text" fill="#134E4A">Internal Delta Store (0 copy)</text>
+  <text x="656" y="578" class="font box-text" fill="#134E4A">• Auth: Entra Workspace ID</text>
+  <text x="656" y="600" class="font box-text" fill="#134E4A">• Auto SQL Analytics Endpoint</text>
+
+  <rect x="926" y="458" width="242" height="222" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="1047" y="484" text-anchor="middle" class="font box-title" fill="#78350F">lh_policy_unified (Durable 5/5)</text>
+  <text x="1047" y="504" text-anchor="middle" class="font box-sub" fill="#B45309">Medallion Silver &amp; Gold Delta</text>
+  <line x1="942" y1="516" x2="1152" y2="516" stroke="#FCD34D" stroke-width="1"/>
+  <text x="940" y="538" class="font box-text" fill="#78350F">• silver_policies_5of5 (4/5 + 1/5)</text>
+  <text x="940" y="560" class="font box-text" fill="#78350F">• silver_policy_events_5of5</text>
+  <text x="940" y="582" class="font box-text" fill="#78350F">• gold_policies_unified (5,000)</text>
+  <text x="940" y="604" class="font box-text" fill="#78350F">• gold_footprint_metrics</text>
+  <text x="940" y="634" class="font edge-lbl" fill="#92400E">Baseline Verified: 0 Duplicates</text>
+  <text x="940" y="654" class="font edge-sub" fill="#78350F">1,000 DV (20%) | 5,000 OL (100%)</text>
+
+  <!-- CONSUMERS COLUMN -->
+  <rect x="1220" y="108" width="240" height="624" rx="8" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
+  <text x="1236" y="132" class="font zone" fill="#4C1D95">CONSUMERS (Single Copy)</text>
+
+  <rect x="1238" y="170" width="204" height="122" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="1340" y="198" text-anchor="middle" class="font box-title" fill="#1E3A8A">D365 Virtual Table</text>
+  <text x="1340" y="218" text-anchor="middle" class="font box-text" fill="#1E3A8A">Read-only lookup of 4/5 &gt;90d</text>
+  <text x="1340" y="236" text-anchor="middle" class="font box-text" fill="#1E3A8A">policies directly inside D365</text>
+  <text x="1340" y="264" text-anchor="middle" class="font edge-lbl" fill="#005A9E">$0 Dataverse DB Cost (GA)</text>
+
+  <rect x="1238" y="458" width="204" height="104" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+  <text x="1340" y="486" text-anchor="middle" class="font box-title" fill="#4C1D95">Power BI Direct Lake</text>
+  <text x="1340" y="508" text-anchor="middle" class="font box-text" fill="#334155">Executive 1/5 vs 5/5 KPIs</text>
+  <text x="1340" y="528" text-anchor="middle" class="font box-text" fill="#334155">Zero-Import over Gold Delta</text>
+  <text x="1340" y="548" text-anchor="middle" class="font edge-sub" fill="#6D28D9">Reads OneLake directly</text>
+
+  <rect x="1238" y="586" width="204" height="114" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+  <text x="1340" y="612" text-anchor="middle" class="font box-title" fill="#4C1D95">Division Workspaces</text>
+  <text x="1340" y="634" text-anchor="middle" class="font box-text" fill="#334155">Auto • Fleet • Warranty</text>
+  <text x="1340" y="654" text-anchor="middle" class="font box-text" fill="#334155">Zero-Copy Table Shortcuts</text>
+  <text x="1340" y="678" text-anchor="middle" class="font edge-lbl" fill="#6D28D9">Storage billed once</text>
+
+  <!-- ARROWS -->
+  <!-- Step 1: 1/5 Active -> Dataverse -->
+  <path d="M 250 448 L 308 448 L 308 256 L 372 256" fill="none" stroke="#1D4ED8" stroke-width="2.8" marker-end="url(#arrBlue)"/>
+  <rect x="266" y="294" width="88" height="58" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="310" y="311" text-anchor="middle" class="font edge-lbl" fill="#1E3A8A">1. 1/5 Load</text>
+  <text x="310" y="326" text-anchor="middle" class="font edge-sub" fill="#334155">OP2OL or</text>
+  <text x="310" y="340" text-anchor="middle" class="font edge-sub" fill="#334155">ADF Upsert</text>
+
+  <!-- Step 2: 4/5 History -> Bronze -->
+  <path d="M 250 618 L 308 618 L 308 570 L 372 570" fill="none" stroke="#047857" stroke-width="2.8" marker-end="url(#arrGreen)"/>
+  <rect x="264" y="628" width="92" height="56" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="310" y="645" text-anchor="middle" class="font edge-lbl" fill="#064E3B">2. 4/5 Direct</text>
+  <text x="310" y="660" text-anchor="middle" class="font edge-sub" fill="#334155">SQL Mirroring</text>
+  <text x="310" y="674" text-anchor="middle" class="font edge-sub" fill="#334155">/ Copy Job</text>
+
+  <!-- Step 3a: DV OLTP -> Internal Delta -->
+  <line x1="596" y1="256" x2="636" y2="256" stroke="#005A9E" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <text x="616" y="242" text-anchor="middle" class="font edge-lbl" fill="#005A9E">3a</text>
+
+  <!-- Step 3b: Internal Delta -> Shortcut -->
+  <line x1="760" y1="362" x2="760" y2="452" stroke="#0D9488" stroke-width="2.8" stroke-dasharray="6,4" marker-end="url(#arrTeal)"/>
+  <rect x="646" y="388" width="228" height="22" rx="4" fill="#FFFFFF" stroke="#5EEAD4"/>
+  <text x="760" y="403" text-anchor="middle" class="font edge-lbl" fill="#0F766E">3b. Zero-Copy OneLake Shortcut (TLS)</text>
+
+  <!-- Step 4a: Bronze 4/5 -> Unified -->
+  <path d="M 492 680 L 492 710 L 1047 710 L 1047 686" fill="none" stroke="#047857" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+  <rect x="690" y="696" width="190" height="22" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="785" y="711" text-anchor="middle" class="font edge-lbl" fill="#064E3B">4a. Seed 4/5 (nb_load_legacy_4of5)</text>
+
+  <!-- Step 4b: Shortcut 1/5 -> Unified -->
+  <line x1="878" y1="544" x2="920" y2="544" stroke="#D97706" stroke-width="2.6" marker-end="url(#arrAmber)"/>
+  <text x="899" y="532" text-anchor="middle" class="font edge-lbl" fill="#B45309">4b</text>
+  <text x="899" y="564" text-anchor="middle" class="font edge-sub" fill="#92400E">MERGE</text>
+
+  <!-- Consumers arrows -->
+  <line x1="1168" y1="510" x2="1232" y2="510" stroke="#6D28D9" stroke-width="2.2" marker-end="url(#arrPurple)"/>
+  <path d="M 1168 620 L 1200 620 L 1200 642 L 1232 642" fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrPurple)"/>
+  <path d="M 1047 458 L 1047 232 L 1232 232" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrBlue)"/>
+  <rect x="1062" y="218" width="150" height="24" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="1137" y="234" text-anchor="middle" class="font edge-sub" fill="#1E3A8A">SQL Endpoint (Read-Only)</text>
+
+  <!-- Bottom Takeaway Bar -->
+  <rect x="20" y="748" width="1440" height="48" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="38" y="777" class="font foot"><tspan font-weight="700" fill="#0B1F3A">Initial Take-On Key Insight:</tspan> 80% historical records (4/5) never touch Dataverse DB capacity. Only 20% (1/5 active + ≤90d grace) enters Dataverse, where Fabric Link builds a compressed internal Delta store projected into OneLake via zero-copy shortcuts.</text>
+</svg>

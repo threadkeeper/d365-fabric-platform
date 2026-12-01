@@ -1,0 +1,38 @@
+# Confidential / private research & local handoff files (NEVER publish)
+AgentResearch.md
+DemoTechnical.md
+*.confidential.md
+*.private.md
+*.local.md
+
+# Local environment manifests, secrets, and runtime config
+.env
+.env.*
+!.env.example
+.npmrc
+pip.conf
+pip.ini
+uv.toml
+env-manifest.json
+config/local.json
+.sanitize-blocklist.local.txt
+secrets/
+*.pfx
+*.pem
+*.key
+
+# Generated synthetic datasets & evidence/run logs
+data/
+evidence/
+logs/
+*.log
+
+# Python / Node / IDE / OS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.vscode/settings.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+# Copy to uv.toml (gitignored) before installing optional Python packages with uv.
+# Route ALL Python package traffic strictly through the approved Microsoft PyPI proxy/feed.
+# NEVER commit real feed URLs or auth tokens.
+
+[[index]]
+name = "approved-microsoft-pypi-proxy"
+url = "<APPROVED_MICROSOFT_PYPI_PROXY_URL>"
+default = true

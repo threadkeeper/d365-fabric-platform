@@ -1,0 +1,138 @@
+<mxfile host="app.diagrams.net" modified="2026-11-30T10:15:00.000Z" agent="Contoso Policy Platform Reference Architecture" version="24.7.17" type="device">
+  <diagram id="diagram-02-ongoing-deltas" name="02 — Ongoing Deltas, Shortcuts &amp; Long-Term 90-Day Archive">
+    <mxGraphModel dx="1460" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Header Banner -->
+        <mxCell id="hdr_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1F3A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="16" width="1440" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_title" value="Diagram 2: Ongoing Deltas, D365 Internal Delta Store, OneLake Shortcuts &amp; Durable Long-Term Storage (90-Day Purge)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=18.5;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="38" y="22" width="1400" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_sub" value="Day-2 operational lifecycle: How live D365 edits flow through Dataverse&#39;s internal Delta store and OneLake shortcuts into durable 5/5 storage — and why &gt;90-day purges reclaim Dataverse DB capacity with 0% history loss." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11.5;fontColor=#CFE3F7;" vertex="1" parent="1">
+          <mxGeometry x="38" y="54" width="1400" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 1: D365 / Dataverse Governance Boundary -->
+        <mxCell id="z1_dv" value="&lt;b&gt;ZONE 1: Dynamics 365 / Dataverse (Operational 1/5 — Shrinks After Purge)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#EFF6FF;strokeColor=#0078D4;strokeWidth=2;fontSize=12.5;fontColor=#0B1F3A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="108" width="445" height="430" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dv_live" value="&lt;b&gt;1. Dataverse Live Tables (OLTP)&lt;/b&gt;&lt;br/&gt;demo_policy &amp;amp; demo_policyevent&lt;br/&gt;&lt;br/&gt;• Users / Apps create &amp;amp; edit policies&lt;br/&gt;• Track Changes enabled (RowVersion)&lt;br/&gt;• Holds Active + 0–90d Grace ONLY&lt;br/&gt;• Receives Verified Bulk Delete / Purge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;fontSize=11.5;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="152" width="405" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dv_delta" value="&lt;b&gt;2. D365 Internal Managed Delta Store (Dataverse-Owned)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Fast Fabric Low-Latency Engine (Direct DB &amp;rarr; Delta Parquet)&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• Parquet data files + ACID &lt;b&gt;_delta_log&lt;/b&gt; (INT64 timestamps)&lt;br/&gt;• Writes &lt;b&gt;Delta Deletion Vectors&lt;/b&gt; when rows are purged&lt;br/&gt;• Optional &lt;b&gt;Change Data Feed (CDF)&lt;/b&gt; retains ~24h of changes&lt;br/&gt;• Billed as Dataverse DB (&lt;i&gt;&amp;lt;Table&amp;gt;-Analytics&lt;/i&gt;) — &lt;b&gt;shrinks after purge!&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#005A9E;strokeWidth=2;fontSize=11;fontColor=#0B1F3A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="405" height="175" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 2: Fabric Link Ingestion Workspace -->
+        <mxCell id="z2_link" value="&lt;b&gt;ZONE 2: Ingestion Workspace (ws-d365-link)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=2;fontSize=12.5;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="515" y="108" width="275" height="430" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lh_link" value="&lt;b&gt;3. lh_dataverse_link (Managed)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Zero-Copy OneLake Shortcuts&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• Virtual pointers to D365 Internal&lt;br/&gt;  Delta Store (0 duplicate bytes)&lt;br/&gt;• Auth: &lt;b&gt;Entra Workspace Identity&lt;/b&gt;&lt;br/&gt;• TLS 1.2/1.3 over MS Backbone&lt;br/&gt;• Inbound = All networks; Outbound&lt;br/&gt;  Access Protection = D365 URL only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=2;fontSize=11;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="533" y="152" width="240" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="link_warn" value="&lt;b&gt;WHY THIS IS NOT THE 5/5 ARCHIVE:&lt;/b&gt;&lt;br/&gt;• Purge deletes in D365 propagate via&lt;br/&gt;  Delta deletion vectors (rows vanish)&lt;br/&gt;• CDF retains changes for only ~24h&lt;br/&gt;• Unlinking deletes this Lakehouse&lt;br/&gt;&lt;b&gt;&amp;rarr; Always MERGE into Zone 3!&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontSize=10.5;fontColor=#78350F;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="533" y="368" width="240" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 3: Durable Long-Term OneLake Workspace -->
+        <mxCell id="z3_durable" value="&lt;b&gt;ZONE 3: Durable Long-Term OneLake Storage (ws-d365-policy-core &#8212; 5/5 History Preserved Forever)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2;fontSize=12.5;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="840" y="108" width="620" height="430" as="geometry" />
+        </mxCell>
+
+        <!-- Pipeline 1: Continuous Delta Sync -->
+        <mxCell id="silver_5of5" value="&lt;b&gt;4. Continuous Delta Sync (pl_seamless_sync)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;nb_sync_dataverse_to_onelake (Every 15–60 min)&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;Non-Destructive Delta MERGE&lt;/b&gt; (Inserts &amp;amp; Updates ONLY)&lt;br/&gt;• &lt;b&gt;NEVER&lt;/b&gt; runs WHEN NOT MATCHED BY SOURCE DELETE&lt;br/&gt;• Watermark + 5m overlap (safe even after &amp;gt;24h outage)&lt;br/&gt;• Writes durable &lt;b&gt;silver_policies_5of5&lt;/b&gt; + events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=2;fontSize=11;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="860" y="152" width="335" height="155" as="geometry" />
+        </mxCell>
+
+        <!-- Gold Curated -->
+        <mxCell id="gold_5of5" value="&lt;b&gt;5. Gold Unified (5/5)&lt;/b&gt;&lt;br/&gt;gold_policies_unified&lt;br/&gt;gold_footprint_metrics&lt;br/&gt;&lt;br/&gt;• Direct Lake BI&lt;br/&gt;• Division Shortcuts&lt;br/&gt;• D365 Virtual Table&lt;br/&gt;• Optional Iceberg V2 /&lt;br/&gt;  Copy Job &amp;rarr; AWS S3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=2;fontSize=11;fontColor=#4C1D95;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="152" width="215" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- Cold Archive & SHA-256 Gate -->
+        <mxCell id="cold_archive" value="&lt;b&gt;6. Long-Term Cold Archive &amp;amp; Cryptographic Gate (Phase 1)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;nb_archive_90d_and_verify (Scheduled Monthly / Daily)&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• Guard: Status IN (Expired, Cancelled) AND &lt;b&gt;end_date &amp;lt; today - 90d&lt;/b&gt;&lt;br/&gt;• Commits immutable &lt;b&gt;archive_policies_cold&lt;/b&gt; (partitioned yyyy-MM)&lt;br/&gt;• Re-reads Delta commit &amp;amp; verifies &lt;b&gt;source_sha256 == archive_sha256&lt;/b&gt;&lt;br/&gt;• Logs &lt;b&gt;VERIFIED_READY_FOR_PURGE&lt;/b&gt; in &lt;b&gt;archive_audit_ledger&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=10.8;fontColor=#7F1D1D;" vertex="1" parent="1">
+          <mxGeometry x="860" y="340" width="380" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="reconcile_box" value="&lt;b&gt;8. Reconcile&lt;/b&gt;&lt;br/&gt;nb_reconcile&lt;br/&gt;&lt;br/&gt;• DV = 900 (1/5)&lt;br/&gt;• OL = 5,000 (5/5)&lt;br/&gt;• 0% Data Loss&lt;br/&gt;• Ledger = RECONCILED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#047857;strokeWidth=2;fontSize=10.8;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="370" width="175" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ZONE 4: Two-Phase Verified Purge Return Bar (Bottom) -->
+        <mxCell id="purge_gate" value="&lt;b&gt;7. Phase 2 — Verified Dataverse Purge / Bulk Delete Job (Dry-Run Default)&lt;/b&gt;&lt;br/&gt;Reads signed purge manifest ONLY when &lt;b&gt;verification_status == VERIFIED_READY_FOR_PURGE&lt;/b&gt; &amp;rarr; deletes verified &amp;gt;90d rows from Dataverse (1,000 &amp;rarr; 900) &amp;rarr; reclaims ~100% Dataverse DB capacity &amp;amp; shrinks &lt;i&gt;&amp;lt;Table&amp;gt;-Analytics&lt;/i&gt;, while 5/5 history stays 100% intact in Zone 3." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#BE123C;strokeWidth=2;fontSize=11.5;fontColor=#881337;" vertex="1" parent="1">
+          <mxGeometry x="20" y="588" width="1440" height="86" as="geometry" />
+        </mxCell>
+
+        <!-- Security & Governance Bar -->
+        <mxCell id="sec_bar" value="&lt;b&gt;Security &amp;amp; Governance Posture:&lt;/b&gt; Secretless Entra Workspace Identity &#8226; TLS 1.2/1.3 over Microsoft Backbone &#8226; AES-256 + Workspace CMK (Key Vault) &#8226; Outbound Access Protection &#8226; OneLake RBAC &amp;amp; Purview Labels &#8226; 100% Managed SaaS (Lowest CVE Surface)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;fontSize=11.5;fontColor=#334155;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="700" width="1440" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- ARROWS -->
+        <mxCell id="a1" value="&lt;b&gt;Fast Fabric CDC&lt;/b&gt; (Direct DB &amp;rarr; Delta)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#005A9E;strokeWidth=2.5;fontSize=10.5;fontColor=#005A9E;labelBackgroundColor=#EFF6FF;" edge="1" parent="1" source="dv_live" target="dv_delta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a2" value="&lt;b&gt;Zero-Copy&lt;/b&gt;&lt;br/&gt;Shortcut" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0D9488;strokeWidth=2.5;dashed=1;fontSize=10.5;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dv_delta" target="lh_link">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="427" />
+              <mxPoint x="490" y="247" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a3" value="&lt;b&gt;Delta MERGE&lt;/b&gt;&lt;br/&gt;(No Deletes)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=2.5;fontSize=10.5;fontColor=#064E3B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lh_link" target="silver_5of5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6D28D9;strokeWidth=2;" edge="1" parent="1" source="silver_5of5" target="gold_5of5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a5" value="&gt;90d Expired" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=2;fontSize=10;fontColor=#991B1B;labelBackgroundColor=#ECFDF5;" edge="1" parent="1" source="silver_5of5" target="cold_archive">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a6" value="SHA-256 Manifest (ONLY if Verified)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#BE123C;strokeWidth=2.5;fontSize=10.5;fontColor=#881337;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cold_archive" target="purge_gate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="560" />
+              <mxPoint x="1050" y="588" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a7" value="&lt;b&gt;Verified Bulk Delete (&amp;gt;90d)&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#BE123C;strokeWidth=2.5;fontSize=10.5;fontColor=#881337;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="purge_gate" target="dv_live">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="8" y="631" />
+              <mxPoint x="8" y="219" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a8" value="Post-Purge Receipt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=2;fontSize=10;fontColor=#064E3B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="purge_gate" target="reconcile_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1352" y="588" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend Note -->
+        <mxCell id="note_bottom" value="&lt;b&gt;Why Two Storage Layers in Fabric?&lt;/b&gt; &lt;b&gt;Zone 2 (lh_dataverse_link)&lt;/b&gt; is a live zero-copy window into Dataverse&#39;s 1/5 internal Delta store; &lt;b&gt;Zone 3 (lh_policy_unified)&lt;/b&gt; is your permanent, customer-owned 5/5 Delta Lakehouse that retains every historical record forever even after Dataverse purges rows older than 90 days." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1;fontSize=11.5;fontColor=#1E3A8A;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="762" width="1440" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

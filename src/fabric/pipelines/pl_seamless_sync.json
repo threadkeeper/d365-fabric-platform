@@ -1,0 +1,84 @@
+{
+  "name": "pl_seamless_sync",
+  "properties": {
+    "description": "Scheduled continuous incremental sync from Dataverse Fabric Link shortcuts into lh_policy_unified durable 5/5 Delta tables (non-destructive MERGE; never propagates purge deletions).",
+    "parameters": {
+      "retentionDays": {
+        "type": "Int",
+        "defaultValue": 90
+      },
+      "overlapMinutes": {
+        "type": "Int",
+        "defaultValue": 5
+      },
+      "useCdfIfAvailable": {
+        "type": "Bool",
+        "defaultValue": false
+      }
+    },
+    "activities": [
+      {
+        "name": "Run_nb_sync_dataverse_to_onelake",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "<NOTEBOOK_SYNC_ITEM_GUID>",
+          "workspaceId": "<CORE_WORKSPACE_GUID>",
+          "parameters": {
+            "RETENTION_DAYS": {
+              "value": {
+                "value": "@pipeline().parameters.retentionDays",
+                "type": "Expression"
+              },
+              "type": "int"
+            },
+            "OVERLAP_MINUTES": {
+              "value": {
+                "value": "@pipeline().parameters.overlapMinutes",
+                "type": "Expression"
+              },
+              "type": "int"
+            },
+            "USE_CDF_IF_AVAILABLE": {
+              "value": {
+                "value": "@pipeline().parameters.useCdfIfAvailable",
+                "type": "Expression"
+              },
+              "type": "bool"
+            }
+          }
+        }
+      },
+      {
+        "name": "Log_Sync_Failure_Alert",
+        "type": "Fail",
+        "dependsOn": [
+          {
+            "activity": "Run_nb_sync_dataverse_to_onelake",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "message": "pl_seamless_sync failed during incremental Dataverse-to-OneLake MERGE. Check sync_run_log and Fabric Link Manage Tables status before retrying.",
+          "errorCode": "SYNC_MERGE_FAILED"
+        }
+      }
+    ],
+    "recommendedSchedule": {
+      "enabled": true,
+      "frequency": "Minute",
+      "interval": 15,
+      "timeZone": "UTC",
+      "notes": "Aligned with near-real-time enterprise RPO; note that native Dataverse Link to Microsoft Fabric sync latency can take up to ~60 minutes in standard mode (faster on low-latency stations)."
+    }
+  }
+}

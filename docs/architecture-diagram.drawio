@@ -1,0 +1,137 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T13:45:00.000Z" agent="Contoso Policy Platform Open-Source Demo" version="24.7.17" type="device">
+  <diagram id="d365-fabric-onelake-simple" name="D365 + Fabric Link + OneLake (1of5 vs 5of5)">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="D365 (1/5 Active) + Fabric Link + OneLake (5/5 Complete History) — Simple Data Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1B2A4A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="16" width="1020" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Goal: Keep only 20% (Active + &lt;=90d grace) in Dataverse DB; preserve 100% (5/5) durably in OneLake with zero ADLS Gen2 / Synapse Spark and provable zero data loss." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="30" y="48" width="1100" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Step 0: Legacy On-Premises Source -->
+        <mxCell id="onprem_box" value="&lt;b&gt;0. Legacy On-Premises&lt;/b&gt;&lt;br/&gt;Dynamics CRM + F&amp;amp;O SQL&lt;br/&gt;&lt;br/&gt;&lt;b&gt;5/5 = 100% History&lt;/b&gt;&lt;br/&gt;(5,000 demo policies&lt;br/&gt;or e.g. 15 TB enterprise)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#4B5563;strokeWidth=2;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="30" y="250" width="210" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1: Dynamics 365 / Dataverse (Hot 1/5) -->
+        <mxCell id="dataverse_box" value="&lt;b&gt;Dynamics 365 / Dataverse&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Operational Hot Tier (1/5)&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• demo_policy (Track Changes)&lt;br/&gt;• demo_policyevent&lt;br/&gt;• Active + 0–90d Grace Only&lt;br/&gt;(~1,000 -&amp;gt; 900 policies)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontSize=12;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="340" y="100" width="240" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- Microsoft Fabric / OneLake Container -->
+        <mxCell id="fabric_container" value="&lt;b&gt;Microsoft Fabric / OneLake (Single-Copy 5/5 Unified Platform — No ADLS Gen2 / No Synapse Spark)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontSize=13;fontColor=#115E59;" vertex="1" parent="1">
+          <mxGeometry x="340" y="300" width="760" height="410" as="geometry" />
+        </mxCell>
+
+        <!-- Inside Fabric: 4/5 Bronze Legacy -->
+        <mxCell id="bronze_box" value="&lt;b&gt;Bronze Legacy History (4/5)&lt;/b&gt;&lt;br/&gt;bronze_legacy_policies_4of5&lt;br/&gt;(4,000 historical policies &amp;gt;90d)&lt;br/&gt;&lt;i&gt;Never touches Dataverse DB&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#047857;strokeWidth=1.5;fontSize=12;fontColor=#064E3B;" vertex="1" parent="1">
+          <mxGeometry x="365" y="455" width="225" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Inside Fabric: Fabric Link Shortcuts -->
+        <mxCell id="link_box" value="&lt;b&gt;Native Link to Fabric&lt;/b&gt;&lt;br/&gt;Zero-Copy OneLake Shortcuts&lt;br/&gt;• shortcut_dv_demo_policy&lt;br/&gt;• shortcut_dv_demo_policyevent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.5;fontSize=12;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="365" y="340" width="225" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Inside Fabric: Unified 5/5 Silver + Gold -->
+        <mxCell id="unified_box" value="&lt;b&gt;Unified 5/5 Lakehouse&lt;/b&gt;&lt;br/&gt;(lh_policy_unified)&lt;br/&gt;&lt;br/&gt;• silver_policies_5of5 (MERGE)&lt;br/&gt;• gold_policies_unified (5,000)&lt;br/&gt;• gold_footprint_metrics&lt;br/&gt;&lt;b&gt;No Purge Delete Propagation&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=12;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="680" y="355" width="230" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Inside Fabric: 90-Day Cold Archive & SHA-256 Ledger -->
+        <mxCell id="archive_box" value="&lt;b&gt;90-Day Cold Archive &amp;amp; Audit Gate&lt;/b&gt;&lt;br/&gt;• archive_policies_cold (&amp;gt;90d)&lt;br/&gt;• archive_audit_ledger (SHA-256)&lt;br/&gt;• Gate: VERIFIED_READY_FOR_PURGE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=12;fontColor=#7F1D1D;" vertex="1" parent="1">
+          <mxGeometry x="680" y="545" width="230" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Consumers Column (Right) -->
+        <mxCell id="pbi_box" value="&lt;b&gt;Power BI Direct Lake&lt;/b&gt;&lt;br/&gt;Executive 1/5 vs 5/5 KPIs,&lt;br/&gt;Sync Monitor &amp;amp; Audit Trail" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=2;fontSize=12;fontColor=#4C1D95;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="335" width="220" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="div_box" value="&lt;b&gt;Business Division Workspaces&lt;/b&gt;&lt;br/&gt;Zero-Copy OneLake Shortcuts&lt;br/&gt;(Storage Billed Once)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=2;fontSize=12;fontColor=#4C1D95;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="450" width="220" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vt_box" value="&lt;b&gt;D365 Virtual Table (Optional)&lt;/b&gt;&lt;br/&gt;Read-Only &amp;gt;90d Policy Lookup&lt;br/&gt;Inside D365 ($0 Dataverse DB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;dashed=1;fontSize=12;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="135" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Flow Arrow 1: On-Prem -> Dataverse (1/5) -->
+        <mxCell id="edge1" value="&lt;b&gt;1. Migrate 1/5 Active&lt;/b&gt;&lt;br/&gt;(OP2OL / ADF Upsert)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=2.5;fontSize=11;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="onprem_box" target="dataverse_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Flow Arrow 2: On-Prem -> OneLake Bronze (4/5) -->
+        <mxCell id="edge2" value="&lt;b&gt;2. Migrate 4/5 History Direct&lt;/b&gt;&lt;br/&gt;(SQL Mirroring / Copy Job)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=2.5;fontSize=11;fontColor=#064E3B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="onprem_box" target="bronze_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Flow Arrow 3: Dataverse -> Fabric Link Shortcuts -->
+        <mxCell id="edge3" value="&lt;b&gt;3. Continuous Fabric Link&lt;/b&gt;&lt;br/&gt;(Delta Parquet + CDF)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=2.5;fontSize=11;fontColor=#134E4A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dataverse_box" target="link_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Flow Arrow 4a: Shortcuts -> Unified 5/5 -->
+        <mxCell id="edge4a" value="&lt;b&gt;4. Delta MERGE&lt;/b&gt;&lt;br/&gt;(Inserts/Updates)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;fontSize=11;fontColor=#78350F;labelBackgroundColor=#ECFDF5;" edge="1" parent="1" source="link_box" target="unified_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Flow Arrow 4b: Bronze 4/5 -> Unified 5/5 -->
+        <mxCell id="edge4b" value="Initial 4/5 Seed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=2;fontSize=11;fontColor=#064E3B;labelBackgroundColor=#ECFDF5;" edge="1" parent="1" source="bronze_box" target="unified_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630" y="510" />
+              <mxPoint x="630" y="455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Flow Arrow 5a: Unified -> 90-Day Archive & Verify -->
+        <mxCell id="edge5a" value="&lt;b&gt;5a. Archive &amp;amp; SHA-256&lt;/b&gt;&lt;br/&gt;(Expired &amp;gt; 90d)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontColor=#7F1D1D;labelBackgroundColor=#ECFDF5;" edge="1" parent="1" source="unified_box" target="archive_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Flow Arrow 5b: Verified Gate -> Safe Purge in Dataverse -->
+        <mxCell id="edge5b" value="&lt;b&gt;5b. Safe Verified Purge&lt;/b&gt;&lt;br/&gt;(Only After SHA-256 Match;&lt;br/&gt;Dry-Run Default)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;dashed=1;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="archive_box" target="dataverse_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="605" />
+              <mxPoint x="1030" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Consumers Arrows -->
+        <mxCell id="edge6" value="Direct Lake" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=2;fontSize=11;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="unified_box" target="pbi_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge7" value="OneLake Shortcut" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=2;fontSize=11;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="unified_box" target="div_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge8" value="Read-Only Lookup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="unified_box" target="vt_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="390" />
+              <mxPoint x="980" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

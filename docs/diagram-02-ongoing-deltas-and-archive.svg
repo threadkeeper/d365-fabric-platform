@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 864" width="1480" height="864" role="img" aria-label="Diagram 2: Ongoing Deltas, D365 Internal Delta Store, OneLake Shortcuts and Durable 90-Day Archive Lifecycle">
+  <defs>
+    <style>
+      .font { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+      .title { font-size: 19.5px; font-weight: 700; fill: #FFFFFF; }
+      .sub { font-size: 12px; fill: #CFE3F7; }
+      .zone { font-size: 12.8px; font-weight: 700; }
+      .box-title { font-size: 13px; font-weight: 700; }
+      .box-sub { font-size: 11px; font-style: italic; }
+      .box-text { font-size: 11.4px; }
+      .edge-lbl { font-size: 10.8px; font-weight: 700; }
+      .edge-sub { font-size: 10.2px; }
+      .foot { font-size: 11.8px; fill: #1E293B; }
+    </style>
+    <linearGradient id="hdrGrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="65%" stop-color="#143660"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <marker id="arrBlue2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#005A9E"/>
+    </marker>
+    <marker id="arrTeal2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrGreen2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#047857"/>
+    </marker>
+    <marker id="arrRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrPurple2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#6D28D9"/>
+    </marker>
+  </defs>
+
+  <rect width="1480" height="864" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="16" width="1440" height="74" rx="8" fill="url(#hdrGrad2)"/>
+  <rect x="20" y="86" width="1440" height="4" rx="2" fill="#50E6FF"/>
+  <text x="40" y="47" class="font title">Diagram 2: Ongoing Deltas, D365 Internal Delta Store, OneLake Shortcuts &amp; Durable Long-Term Storage (90-Day Purge)</text>
+  <text x="40" y="72" class="font sub">Day-2 operational lifecycle: How live D365 edits flow through Dataverse’s internal Delta store and OneLake shortcuts into durable 5/5 storage — and why &gt;90-day purges reclaim DB capacity with 0% loss.</text>
+
+  <!-- ZONE 1: D365 / DATAVERSE -->
+  <rect x="34" y="108" width="424" height="438" rx="8" fill="#EFF6FF" stroke="#0078D4" stroke-width="2"/>
+  <text x="50" y="132" class="font zone" fill="#0B1F3A">ZONE 1: Dynamics 365 / Dataverse (1/5 — Shrinks After Purge)</text>
+
+  <rect x="52" y="150" width="388" height="142" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="68" y="175" class="font box-title" fill="#1E3A8A">1. Dataverse Live Tables (OLTP)</text>
+  <text x="68" y="194" class="font box-sub" fill="#3B82F6">demo_policy &amp; demo_policyevent (Track Changes = ON)</text>
+  <text x="68" y="218" class="font box-text" fill="#1E293B">• Users / Apps create &amp; edit operational policies</text>
+  <text x="68" y="238" class="font box-text" fill="#1E293B">• Holds Active + 0–90d Grace Window ONLY (~900 rows)</text>
+  <text x="68" y="258" class="font box-text" fill="#1E293B">• Protected ≤90d boundary (e.g. POL-AUTO-EDGE89 stays)</text>
+  <text x="68" y="278" class="font edge-lbl" fill="#BE123C">• Receives Verified Bulk Delete ONLY for &gt;90d archived rows</text>
+
+  <rect x="52" y="344" width="388" height="184" rx="6" fill="#DBEAFE" stroke="#005A9E" stroke-width="2"/>
+  <text x="68" y="369" class="font box-title" fill="#0B1F3A">2. D365 Internal Managed Delta Store</text>
+  <text x="68" y="388" class="font box-sub" fill="#005A9E">Fast Fabric Low-Latency Engine (Direct DB → Delta Parquet)</text>
+  <text x="68" y="412" class="font box-text" fill="#0B1F3A">• Parquet files + ACID _delta_log (INT64 timestamps)</text>
+  <text x="68" y="432" class="font box-text" fill="#0B1F3A">• Writes Delta Deletion Vectors when rows are purged</text>
+  <text x="68" y="452" class="font box-text" fill="#0B1F3A">• Optional Change Data Feed (CDF) retains ~24h history</text>
+  <text x="68" y="472" class="font box-text" fill="#0B1F3A">• Consumes DV DB (&lt;Table&gt;-Analytics, ~5×–8× compressed)</text>
+  <text x="68" y="498" class="font edge-lbl" fill="#005A9E">Reclaims DB space automatically when &gt;90d rows purge!</text>
+
+  <!-- ZONE 2: INGESTION WORKSPACE (SHORTCUTS) -->
+  <rect x="506" y="108" width="278" height="438" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <text x="520" y="132" class="font zone" fill="#134E4A">ZONE 2: Ingestion (ws-d365-link)</text>
+
+  <rect x="522" y="150" width="246" height="196" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+  <text x="536" y="175" class="font box-title" fill="#134E4A">3. lh_dataverse_link (Managed)</text>
+  <text x="536" y="194" class="font box-sub" fill="#0F766E">Zero-Copy OneLake Shortcuts</text>
+  <text x="536" y="218" class="font box-text" fill="#134E4A">• Virtual pointers to D365</text>
+  <text x="546" y="235" class="font box-text" fill="#134E4A">Internal Delta Store (0 copy)</text>
+  <text x="536" y="257" class="font box-text" fill="#134E4A">• Auth: Entra Workspace ID</text>
+  <text x="536" y="277" class="font box-text" fill="#134E4A">• TLS 1.2/1.3 (MS Backbone)</text>
+  <text x="536" y="297" class="font box-text" fill="#134E4A">• Inbound = All networks;</text>
+  <text x="546" y="314" class="font box-text" fill="#134E4A">Outbound = D365 allow-list</text>
+
+  <rect x="522" y="370" width="246" height="158" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="536" y="395" class="font box-title" fill="#92400E">NOT a Permanent 5/5 Archive!</text>
+  <text x="536" y="419" class="font box-text" fill="#78350F">• D365 purges propagate via</text>
+  <text x="546" y="436" class="font box-text" fill="#78350F">Delta deletion vectors</text>
+  <text x="536" y="458" class="font box-text" fill="#78350F">• CDF keeps only ~24h history</text>
+  <text x="536" y="478" class="font box-text" fill="#78350F">• Unlinking deletes Lakehouse</text>
+  <text x="536" y="504" class="font edge-lbl" fill="#B45309">→ Always MERGE into Zone 3</text>
+
+  <!-- ZONE 3: DURABLE LONG-TERM ONELAKE -->
+  <rect x="832" y="108" width="628" height="438" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="848" y="132" class="font zone" fill="#064E3B">ZONE 3: Durable Long-Term OneLake Storage (ws-d365-policy-core — 5/5 History Forever)</text>
+
+  <rect x="850" y="150" width="356" height="162" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+  <text x="866" y="175" class="font box-title" fill="#064E3B">4. Continuous Delta Sync (pl_seamless_sync)</text>
+  <text x="866" y="194" class="font box-sub" fill="#047857">nb_sync_dataverse_to_onelake (Scheduled 15–60 min)</text>
+  <text x="866" y="218" class="font box-text" fill="#1E293B">• Non-Destructive Delta MERGE (Inserts &amp; Updates ONLY)</text>
+  <text x="866" y="238" class="font edge-lbl" fill="#047857">• NEVER propagates purge deletes to silver_policies_5of5!</text>
+  <text x="866" y="258" class="font box-text" fill="#1E293B">• Watermark + 5-min overlap (resilient beyond 24h CDF)</text>
+  <text x="866" y="278" class="font box-text" fill="#1E293B">• Handles empty-string vs NULL &amp; INT64 timestamps cleanly</text>
+  <text x="866" y="298" class="font box-text" fill="#1E293B">• Preserves 100% (5/5) in customer-owned OneLake Delta</text>
+
+  <rect x="1232" y="150" width="212" height="196" rx="6" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="1338" y="175" text-anchor="middle" class="font box-title" fill="#4C1D95">5. Gold Unified (5/5)</text>
+  <text x="1338" y="194" text-anchor="middle" class="font box-sub" fill="#6D28D9">gold_policies_unified</text>
+  <line x1="1248" y1="206" x2="1428" y2="206" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="1246" y="228" class="font box-text" fill="#4C1D95">• Power BI Direct Lake</text>
+  <text x="1246" y="249" class="font box-text" fill="#4C1D95">• Division Shortcuts (0 copy)</text>
+  <text x="1246" y="270" class="font box-text" fill="#4C1D95">• D365 Virtual Table (RO)</text>
+  <text x="1246" y="291" class="font box-text" fill="#4C1D95">• OneLake Iceberg V2 open</text>
+  <text x="1246" y="312" class="font box-text" fill="#4C1D95">• Optional Copy Job → S3</text>
+  <text x="1246" y="334" class="font edge-lbl" fill="#6D28D9">Always 5,000 / 5,000 rows</text>
+
+  <rect x="850" y="344" width="386" height="184" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="866" y="369" class="font box-title" fill="#7F1D1D">6. 90-Day Cold Archive &amp; SHA-256 Gate (Phase 1)</text>
+  <text x="866" y="388" class="font box-sub" fill="#B91C1C">nb_archive_90d_and_verify (Two-Phase Commit)</text>
+  <text x="866" y="412" class="font box-text" fill="#7F1D1D">• Guard: Status IN (Expired, Cancelled) AND end_date &lt; today−90d</text>
+  <text x="866" y="432" class="font box-text" fill="#7F1D1D">• Commits immutable archive_policies_cold (yyyy-MM Delta)</text>
+  <text x="866" y="452" class="font box-text" fill="#7F1D1D">• Re-reads committed Delta &amp; proves source_sha256 == archive_sha256</text>
+  <text x="866" y="472" class="font box-text" fill="#7F1D1D">• Writes VERIFIED_READY_FOR_PURGE to archive_audit_ledger</text>
+  <text x="866" y="498" class="font edge-lbl" fill="#991B1B">Hard-aborts if ANY active or ≤90d row appears!</text>
+
+  <rect x="1258" y="370" width="186" height="158" rx="6" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+  <text x="1351" y="396" text-anchor="middle" class="font box-title" fill="#064E3B">8. Reconcile</text>
+  <text x="1351" y="415" text-anchor="middle" class="font box-sub" fill="#047857">nb_reconcile_1of5_5of5</text>
+  <line x1="1272" y1="426" x2="1430" y2="426" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="1270" y="448" class="font box-text" fill="#064E3B">• DV Live = 900 (1/5)</text>
+  <text x="1270" y="469" class="font box-text" fill="#064E3B">• OneLake = 5,000 (5/5)</text>
+  <text x="1270" y="490" class="font edge-lbl" fill="#047857">• 0% Data Loss Proven</text>
+  <text x="1270" y="511" class="font box-text" fill="#064E3B">• Ledger → RECONCILED</text>
+
+  <!-- ZONE 4: VERIFIED PURGE RETURN BAR -->
+  <rect x="34" y="592" width="1426" height="86" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+  <text x="54" y="619" class="font box-title" fill="#881337">7. Phase 2 — Verified Dataverse Purge / Bulk Delete Job (Dry-Run Default — Zero Accidental Deletes)</text>
+  <text x="54" y="642" class="font box-text" fill="#881337">Reads signed purge manifest ONLY when archive_audit_ledger reports VERIFIED_READY_FOR_PURGE → purges verified &gt;90-day rows from Dataverse (1,000 → 900).</text>
+  <text x="54" y="663" class="font box-text" fill="#881337">Reclaims ~100% Dataverse DB capacity (and shrinks &lt;Table&gt;-Analytics internal Delta store), while 5/5 history stays permanently intact in Zone 3 OneLake.</text>
+
+  <!-- ARROWS -->
+  <!-- 1 -> 2 Fast Fabric CDC -->
+  <line x1="246" y1="292" x2="246" y2="338" stroke="#005A9E" stroke-width="2.6" marker-end="url(#arrBlue2)"/>
+  <rect x="134" y="302" width="224" height="22" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="246" y="317" text-anchor="middle" class="font edge-lbl" fill="#005A9E">Fast Fabric CDC (Direct DB → Delta)</text>
+
+  <!-- 2 -> 3 Zero-Copy Shortcut -->
+  <path d="M 440 436 L 482 436 L 482 248 L 516 248" fill="none" stroke="#0D9488" stroke-width="2.8" stroke-dasharray="6,4" marker-end="url(#arrTeal2)"/>
+  <rect x="444" y="318" width="76" height="36" rx="4" fill="#FFFFFF" stroke="#5EEAD4"/>
+  <text x="482" y="333" text-anchor="middle" class="font edge-lbl" fill="#0F766E">Zero-Copy</text>
+  <text x="482" y="348" text-anchor="middle" class="font edge-sub" fill="#0F766E">Shortcut</text>
+
+  <!-- 3 -> 4 Non-Destructive MERGE -->
+  <line x1="768" y1="232" x2="844" y2="232" stroke="#047857" stroke-width="2.8" marker-end="url(#arrGreen2)"/>
+  <rect x="772" y="200" width="72" height="24" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="808" y="216" text-anchor="middle" class="font edge-lbl" fill="#064E3B">MERGE</text>
+  <text x="808" y="248" text-anchor="middle" class="font edge-sub" fill="#065F46">(No Deletes)</text>
+
+  <!-- 4 -> 5 Gold -->
+  <line x1="1206" y1="232" x2="1226" y2="232" stroke="#6D28D9" stroke-width="2.2" marker-end="url(#arrPurple2)"/>
+
+  <!-- 4 -> 6 Cold Archive -->
+  <line x1="1028" y1="312" x2="1028" y2="338" stroke="#BE123C" stroke-width="2.2" marker-end="url(#arrRed2)"/>
+  <text x="1088" y="330" class="font edge-sub" fill="#991B1B">&gt;90d Expired Candidates</text>
+
+  <!-- 6 -> 7 Purge Gate -->
+  <line x1="1043" y1="528" x2="1043" y2="586" stroke="#BE123C" stroke-width="2.6" marker-end="url(#arrRed2)"/>
+  <rect x="936" y="553" width="214" height="22" rx="4" fill="#FFFFFF" stroke="#FDA4AF"/>
+  <text x="1043" y="568" text-anchor="middle" class="font edge-lbl" fill="#881337">SHA-256 Manifest (Verified Only)</text>
+
+  <!-- 7 -> 1 Return Purge to Dataverse -->
+  <path d="M 34 635 L 14 635 L 14 221 L 46 221" fill="none" stroke="#BE123C" stroke-width="2.8" marker-end="url(#arrRed2)"/>
+  <rect x="2" y="408" width="24" height="126" rx="4" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="18" y="471" text-anchor="middle" transform="rotate(-90 18 471)" class="font edge-lbl" fill="#881337">Verified Purge</text>
+
+  <!-- 7 -> 8 Reconcile -->
+  <line x1="1351" y1="592" x2="1351" y2="534" stroke="#047857" stroke-width="2.4" marker-end="url(#arrGreen2)"/>
+  <rect x="1282" y="553" width="138" height="22" rx="4" fill="#FFFFFF" stroke="#6EE7B7"/>
+  <text x="1351" y="568" text-anchor="middle" class="font edge-lbl" fill="#064E3B">Post-Purge Receipt</text>
+
+  <!-- Security Posture Strip -->
+  <rect x="34" y="702" width="1426" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="731" class="font foot"><tspan font-weight="700" fill="#0B1F3A">Security &amp; Governance Posture:</tspan> Secretless Entra Workspace Identity • TLS 1.2/1.3 on Microsoft Backbone • AES-256 + Workspace CMK (Key Vault) • Outbound Access Protection • OneLake RBAC &amp; Purview Labels • 100% Managed SaaS.</text>
+
+  <!-- Why Two Storage Layers Bar -->
+  <rect x="34" y="766" width="1426" height="72" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="52" y="794" class="font foot"><tspan font-weight="700" fill="#1E3A8A">How the Two Fabric Storage Layers Work Together:</tspan> <tspan font-weight="700" fill="#0F766E">Zone 2 (lh_dataverse_link)</tspan> is a live zero-copy shortcut window into Dataverse’s internal 1/5 Delta store —</text>
+  <text x="52" y="818" class="font foot">great for near-real-time reads, but not permanent archive storage. <tspan font-weight="700" fill="#047857">Zone 3 (lh_policy_unified)</tspan> is your durable, customer-owned 5/5 OneLake Lakehouse that preserves every historical record forever after D365 purge.</text>
+</svg>

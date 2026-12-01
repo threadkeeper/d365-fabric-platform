@@ -1,0 +1,27 @@
+{
+  "disclaimer": "ILLUSTRATIVE PUBLIC LIST-PRICE PLACEHOLDERS ONLY - NOT customer pricing, private discounts, or a Microsoft quote. Replace every unit rate below with your region's current Azure Pricing Calculator and Power Platform Licensing Guide rates before using for budgeting.",
+  "currency": "USD",
+  "workload": {
+    "initialTotalDataTb": 15.0,
+    "activeDataverseRatio": 0.20,
+    "annualDataGrowthRate": 0.15,
+    "dailyChangeRatio": 0.01,
+    "dataverseFabricLinkAnalyticsOverheadRatio": 0.25,
+    "includedDataverseDbPoolGb": 0.0,
+    "horizonYears": [1, 3, 5]
+  },
+  "unitRatesIllustrative": {
+    "dataverseDbPerGbMonth": 40.0,
+    "onelakeStoragePerGbMonth": 0.023,
+    "adlsGen2StoragePerGbMonth": 0.021,
+    "fabricCuHourlyPayg": 0.18,
+    "fabricReservationDiscountPct": 0.40,
+    "synapseSparkMonthlyBaseline": 1800.0
+  },
+  "sizing": {
+    "legacySeparateFabricCu": 16,
+    "recommendedConsolidatedFabricCu": 32,
+    "hoursPerMonth": 730,
+    "contingencyPct": 0.10
+  }
+}

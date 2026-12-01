@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "comment": "Sanitized template only. Copy to ./env-manifest.json (gitignored) and populate real values locally. NEVER commit real tenant IDs, org URLs, or workspace GUIDs.",
+  "tenantDomain": "<TENANT_DOMAIN>",
+  "tenantId": "<ENTRA_TENANT_GUID>",
+  "subscriptionId": "<AZURE_SUBSCRIPTION_GUID>",
+  "region": "<AZURE_REGION>",
+  "demoTrack": "TrackA_DataversePolicy",
+  "dataverse": {
+    "environmentName": "d365-policy-demo-sandbox",
+    "environmentId": "<PPAC_ENVIRONMENT_GUID>",
+    "orgUrl": "https://<YOUR_ORG>.crm.dynamics.com",
+    "apiVersion": "v9.2",
+    "isManagedEnvironment": false
+  },
+  "fabric": {
+    "capacityName": "<FABRIC_CAPACITY_NAME>",
+    "capacityId": "<FABRIC_CAPACITY_GUID>",
+    "sku": "F2",
+    "licenseMode": "FabricCapacityOrTrial",
+    "coreWorkspaceName": "ws-d365-policy-core",
+    "coreWorkspaceId": "<CORE_WORKSPACE_GUID>",
+    "linkLakehouseName": "lh_dataverse_link",
+    "linkLakehouseId": "<LINK_LAKEHOUSE_GUID>",
+    "unifiedLakehouseName": "lh_policy_unified",
+    "unifiedLakehouseId": "<UNIFIED_LAKEHOUSE_GUID>",
+    "sqlAnalyticsEndpoint": "<SQL_ANALYTICS_ENDPOINT_HOST>",
+    "divisionWorkspaces": [
+      {
+        "divisionCode": "AUTO",
+        "workspaceName": "ws-division-auto-analytics",
+        "workspaceId": "<DIVISION_A_WORKSPACE_GUID>"
+      },
+      {
+        "divisionCode": "FLEET",
+        "workspaceName": "ws-division-fleet-analytics",
+        "workspaceId": "<DIVISION_B_WORKSPACE_GUID>"
+      }
+    ],
+    "authMode": "WorkspaceIdentity",
+    "lowLatencySyncEnabled": true,
+    "changeDataFeedEnabled": true
+  },
+  "lifecycle": {
+    "retentionDays": 90,
+    "defaultDryRun": true,
+    "demoDatasetTotalRows": 5000,
+    "activeRatio": 0.20,
+    "seed": 42,
+    "maxBatchSize": 5000
+  },
+  "costGovernance": {
+    "ownerAlias": "<OWNER_ALIAS>",
+    "scheduledPauseDateUtc": "<YYYY-MM-DD>"
+  }
+}

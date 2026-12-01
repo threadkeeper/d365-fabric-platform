@@ -1,0 +1,224 @@
+{
+  "name": "pl_90d_archive_and_purge",
+  "properties": {
+    "description": "Two-Phase Commit lifecycle pipeline: Sync latest Dataverse edits -> Archive >90-day policies to OneLake cold Delta & verify SHA-256 -> Gate check -> Stamp PurgeReady / Trigger Verified Purge (dryRun=true by default) -> Reconcile 1/5 DV vs 5/5 OneLake.",
+    "parameters": {
+      "retentionDays": {
+        "type": "Int",
+        "defaultValue": 90
+      },
+      "dryRun": {
+        "type": "Bool",
+        "defaultValue": true
+      },
+      "maxBatchSize": {
+        "type": "Int",
+        "defaultValue": 5000
+      },
+      "expectedTotal5of5": {
+        "type": "Int",
+        "defaultValue": 5000
+      }
+    },
+    "activities": [
+      {
+        "name": "Step1_Sync_Latest_Dataverse_Edits",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "notebookId": "<NOTEBOOK_SYNC_ITEM_GUID>",
+          "workspaceId": "<CORE_WORKSPACE_GUID>",
+          "parameters": {
+            "RETENTION_DAYS": {
+              "value": {
+                "value": "@pipeline().parameters.retentionDays",
+                "type": "Expression"
+              },
+              "type": "int"
+            }
+          }
+        }
+      },
+      {
+        "name": "Step2_Archive_90d_And_Verify_SHA256",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Step1_Sync_Latest_Dataverse_Edits",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 0
+        },
+        "typeProperties": {
+          "notebookId": "<NOTEBOOK_ARCHIVE_90D_ITEM_GUID>",
+          "workspaceId": "<CORE_WORKSPACE_GUID>",
+          "parameters": {
+            "RETENTION_DAYS": {
+              "value": {
+                "value": "@pipeline().parameters.retentionDays",
+                "type": "Expression"
+              },
+              "type": "int"
+            },
+            "MAX_BATCH_SIZE": {
+              "value": {
+                "value": "@pipeline().parameters.maxBatchSize",
+                "type": "Expression"
+              },
+              "type": "int"
+            }
+          }
+        }
+      },
+      {
+        "name": "Step3_If_Archive_Verification_Gate_Passed",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Step2_Archive_90d_And_Verify_SHA256",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(json(activity('Step2_Archive_90d_And_Verify_SHA256').output.result.exitValue).verification_status, 'VERIFIED_READY_FOR_PURGE')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Step3a_If_Execute_Mode_Enabled",
+              "type": "IfCondition",
+              "dependsOn": [],
+              "typeProperties": {
+                "expression": {
+                  "value": "@equals(pipeline().parameters.dryRun, false)",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "name": "Stamp_PurgeReady_In_Dataverse_Upsert",
+                    "type": "Copy",
+                    "dependsOn": [],
+                    "policy": {
+                      "timeout": "0.00:30:00",
+                      "retry": 2,
+                      "retryIntervalInSeconds": 30
+                    },
+                    "typeProperties": {
+                      "source": {
+                        "type": "LakehouseTableSource",
+                        "tableName": "archive_policies_cold",
+                        "comment": "Reads ONLY rows for the verified archive_batch_id and projects demo_policynumber, demo_archivestate='PurgeReady', demo_archivebatchid."
+                      },
+                      "sink": {
+                        "type": "CommonDataServiceForAppsSink",
+                        "writeBehavior": "Upsert",
+                        "alternateKeyName": "demo_ak_policynumber",
+                        "entityName": "demo_policy",
+                        "connectionReference": "<DATAVERSE_WORKSPACE_IDENTITY_CONNECTION_GUID>"
+                      }
+                    }
+                  },
+                  {
+                    "name": "Wait_For_Purge_And_FabricLink_Propagation",
+                    "type": "Wait",
+                    "dependsOn": [
+                      {
+                        "activity": "Stamp_PurgeReady_In_Dataverse_Upsert",
+                        "dependencyConditions": [
+                          "Succeeded"
+                        ]
+                      }
+                    ],
+                    "typeProperties": {
+                      "waitTimeInSeconds": 300
+                    }
+                  },
+                  {
+                    "name": "Step4_Reconcile_1of5_And_5of5_ZeroLoss",
+                    "type": "TridentNotebook",
+                    "dependsOn": [
+                      {
+                        "activity": "Wait_For_Purge_And_FabricLink_Propagation",
+                        "dependencyConditions": [
+                          "Succeeded"
+                        ]
+                      }
+                    ],
+                    "typeProperties": {
+                      "notebookId": "<NOTEBOOK_RECONCILE_ITEM_GUID>",
+                      "workspaceId": "<CORE_WORKSPACE_GUID>",
+                      "parameters": {
+                        "ARCHIVE_BATCH_ID": {
+                          "value": {
+                            "value": "@json(activity('Step2_Archive_90d_And_Verify_SHA256').output.result.exitValue).archive_batch_id",
+                            "type": "Expression"
+                          },
+                          "type": "string"
+                        },
+                        "EXPECTED_TOTAL_5OF5": {
+                          "value": {
+                            "value": "@pipeline().parameters.expectedTotal5of5",
+                            "type": "Expression"
+                          },
+                          "type": "int"
+                        },
+                        "RETENTION_DAYS": {
+                          "value": {
+                            "value": "@pipeline().parameters.retentionDays",
+                            "type": "Expression"
+                          },
+                          "type": "int"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "ifFalseActivities": [
+                  {
+                    "name": "DryRun_Complete_No_Dataverse_Deletes",
+                    "type": "Wait",
+                    "dependsOn": [],
+                    "typeProperties": {
+                      "waitTimeInSeconds": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "Abort_Verification_Gate_Failed",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": "Archive verification gate did NOT return VERIFIED_READY_FOR_PURGE. Zero Dataverse records were modified or deleted.",
+                "errorCode": "ARCHIVE_VERIFICATION_GATE_BLOCKED"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "recommendedSchedule": {
+      "enabled": false,
+      "frequency": "Day",
+      "interval": 1,
+      "startTimeUtc": "01:30:00",
+      "notes": "Keep dryRun=true during initial validation; enable dryRun=false only after sandbox sign-off."
+    }
+  }
+}

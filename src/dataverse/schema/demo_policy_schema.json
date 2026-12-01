@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "publisherPrefix": "demo",
+  "solutionUniqueName": "ContosoPolicyTieringDemo",
+  "description": "Generic open-source Dataverse schema for the 1/5 Active Dataverse + 5/5 OneLake Policy Platform demo. ChangeTrackingEnabled=true is mandatory for Link to Microsoft Fabric.",
+  "tables": [
+    {
+      "schemaName": "demo_Policy",
+      "logicalName": "demo_policy",
+      "entitySetName": "demo_policies",
+      "displayName": "Policy",
+      "displayCollectionName": "Policies",
+      "ownershipType": "UserOwned",
+      "changeTrackingEnabled": true,
+      "primaryNameAttribute": "demo_policynumber",
+      "alternateKeys": [
+        {
+          "schemaName": "demo_ak_policynumber",
+          "displayName": "Policy Number Alternate Key",
+          "keyAttributes": ["demo_policynumber"]
+        }
+      ],
+      "columns": [
+        {
+          "schemaName": "demo_PolicyNumber",
+          "logicalName": "demo_policynumber",
+          "displayName": "Policy Number",
+          "type": "String",
+          "maxLength": 50,
+          "requiredLevel": "ApplicationRequired",
+          "isPrimaryName": true,
+          "description": "Deterministic policy identifier (e.g., POL-AUTO-000001)."
+        },
+        {
+          "schemaName": "demo_DivisionCode",
+          "logicalName": "demo_divisioncode",
+          "displayName": "Division Code",
+          "type": "String",
+          "maxLength": 30,
+          "requiredLevel": "ApplicationRequired",
+          "allowedValues": ["AUTO", "FLEET", "WARRANTY", "SPECIALTY"]
+        },
+        {
+          "schemaName": "demo_HolderName",
+          "logicalName": "demo_holdername",
+          "displayName": "Policy Holder Name",
+          "type": "String",
+          "maxLength": 120,
+          "requiredLevel": "ApplicationRequired",
+          "description": "100% synthetic holder label (e.g., Synthetic Holder 000001)."
+        },
+        {
+          "schemaName": "demo_AssetRef",
+          "logicalName": "demo_assetref",
+          "displayName": "Asset Reference",
+          "type": "String",
+          "maxLength": 50,
+          "requiredLevel": "ApplicationRequired",
+          "description": "Synthetic asset/vehicle reference (e.g., ASSET-000001)."
+        },
+        {
+          "schemaName": "demo_Status",
+          "logicalName": "demo_status",
+          "displayName": "Policy Status",
+          "type": "String",
+          "maxLength": 30,
+          "requiredLevel": "ApplicationRequired",
+          "allowedValues": ["Active", "PendingRenewal", "Expired", "Cancelled"]
+        },
+        {
+          "schemaName": "demo_EffectiveDate",
+          "logicalName": "demo_effectivedate",
+          "displayName": "Effective Date",
+          "type": "DateTime",
+          "format": "DateOnly",
+          "requiredLevel": "ApplicationRequired"
+        },
+        {
+          "schemaName": "demo_EndDate",
+          "logicalName": "demo_enddate",
+          "displayName": "End Date",
+          "type": "DateTime",
+          "format": "DateOnly",
+          "requiredLevel": "ApplicationRequired",
+          "description": "Policy end/termination date driving the 90-day archive cutoff."
+        },
+        {
+          "schemaName": "demo_PremiumAmount",
+          "logicalName": "demo_premiumamount",
+          "displayName": "Annual Premium Amount",
+          "type": "Decimal",
+          "precision": 2,
+          "minValue": 0,
+          "maxValue": 10000000,
+          "requiredLevel": "ApplicationRequired"
+        },
+        {
+          "schemaName": "demo_CoverageTier",
+          "logicalName": "demo_coveragetier",
+          "displayName": "Coverage Tier",
+          "type": "String",
+          "maxLength": 30,
+          "requiredLevel": "ApplicationRequired",
+          "allowedValues": ["Basic", "Standard", "Comprehensive"]
+        },
+        {
+          "schemaName": "demo_ArchiveState",
+          "logicalName": "demo_archivestate",
+          "displayName": "Archive State",
+          "type": "String",
+          "maxLength": 30,
+          "requiredLevel": "ApplicationRequired",
+          "allowedValues": ["Live", "EligibleForArchive", "VerifiedInOneLake", "PurgeReady"]
+        },
+        {
+          "schemaName": "demo_ArchiveBatchId",
+          "logicalName": "demo_archivebatchid",
+          "displayName": "Archive Batch ID",
+          "type": "String",
+          "maxLength": 64,
+          "requiredLevel": "None",
+          "description": "Stamped during Phase 2a OneLake verification prior to Dataverse purge."
+        },
+        {
+          "schemaName": "demo_Notes",
+          "logicalName": "demo_notes",
+          "displayName": "Operational Notes",
+          "type": "String",
+          "maxLength": 500,
+          "requiredLevel": "None",
+          "description": "Editable non-financial field used for live Fabric Link sync verification."
+        }
+      ]
+    },
+    {
+      "schemaName": "demo_PolicyEvent",
+      "logicalName": "demo_policyevent",
+      "entitySetName": "demo_policyevents",
+      "displayName": "Policy Event",
+      "displayCollectionName": "Policy Events",
+      "ownershipType": "UserOwned",
+      "changeTrackingEnabled": true,
+      "primaryNameAttribute": "demo_eventcode",
+      "alternateKeys": [
+        {
+          "schemaName": "demo_ak_eventcode",
+          "displayName": "Event Code Alternate Key",
+          "keyAttributes": ["demo_eventcode"]
+        }
+      ],
+      "columns": [
+        {
+          "schemaName": "demo_EventCode",
+          "logicalName": "demo_eventcode",
+          "displayName": "Event Code",
+          "type": "String",
+          "maxLength": 80,
+          "requiredLevel": "ApplicationRequired",
+          "isPrimaryName": true,
+          "description": "Deterministic event identifier (e.g., EVT-POL-AUTO-000001-01)."
+        },
+        {
+          "schemaName": "demo_EventType",
+          "logicalName": "demo_eventtype",
+          "displayName": "Event Type",
+          "type": "String",
+          "maxLength": 40,
+          "requiredLevel": "ApplicationRequired",
+          "allowedValues": ["Issued", "Endorsement", "RenewalNotice", "ClaimOpened", "Expired"]
+        },
+        {
+          "schemaName": "demo_EventDate",
+          "logicalName": "demo_eventdate",
+          "displayName": "Event Date",
+          "type": "DateTime",
+          "format": "DateAndTime",
+          "requiredLevel": "ApplicationRequired"
+        },
+        {
+          "schemaName": "demo_EventAmount",
+          "logicalName": "demo_eventamount",
+          "displayName": "Event Amount",
+          "type": "Decimal",
+          "precision": 2,
+          "minValue": 0,
+          "maxValue": 10000000,
+          "requiredLevel": "None"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "schemaName": "demo_policy_demo_policyevents",
+      "type": "OneToMany",
+      "referencedEntity": "demo_policy",
+      "referencingEntity": "demo_policyevent",
+      "lookupSchemaName": "demo_PolicyId",
+      "lookupLogicalName": "demo_policyid",
+      "lookupDisplayName": "Policy",
+      "cascadeDelete": "Cascade"
+    }
+  ]
+}

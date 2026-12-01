@@ -1,0 +1,6 @@
+# Copy to .npmrc (gitignored) before running any npm / npx commands.
+# Route ALL npm traffic strictly through the approved Microsoft npm proxy/feed.
+# NEVER commit real feed URLs or auth tokens.
+registry=<APPROVED_MICROSOFT_NPM_PROXY_URL>
+always-auth=true
+strict-ssl=true
