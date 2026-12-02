@@ -1,6 +1,6 @@
 # Dynamics 365 + Microsoft Fabric OneLake — Tiered Policy Platform
 
-> **Executive Overview** · For architecture internals, code inventory, notebooks, SQL queries, and CLI setup commands, see **[TECHNICAL.md](./TECHNICAL.md)**.
+> **Executive Overview** · See **[TECHNICAL.md](./TECHNICAL.md)** for engineering internals & CLI setup, and **[SECURITY.md](./SECURITY.md)** for the complete security pillars & threat model.
 
 ---
 
@@ -77,6 +77,8 @@ The platform relies on out-of-the-box, Microsoft-maintained cloud security and r
 | **Platform Hardening** | **100% Managed SaaS Runtime** | Microsoft continuously patches and hardens the underlying Dataverse and Fabric compute — eliminating self-managed Spark VM maintenance and reducing vulnerability surface. |
 | **Monitoring & Audit** | **Azure Monitor (Log Analytics) & OneLake Diagnostics** | Centralized activity logging, pipeline alerts, capacity telemetry, and cryptographic archive audit trails. |
 | **Disaster Recovery & CI/CD** | **OneLake BCDR, Delta Time Travel & Fabric Git** | Cross-region geo-redundancy for OneLake storage, point-in-time Delta rollback, and full Dev → UAT → Prod source control via Git. |
+
+> For the full 6-pillar security architecture, Shared Responsibility breakdown, and realistic threat/attack-surface assessment, see **[SECURITY.md](./SECURITY.md)**.
 
 ---
 

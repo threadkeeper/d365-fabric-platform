@@ -107,6 +107,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 | Resource | Purpose |
 |---|---|
 | [README.md](./README.md) | Executive overview, plain-English single-policy flow, live screenshots & security/DR summary |
+| [SECURITY.md](./SECURITY.md) | Complete 6-pillar security architecture, shared responsibility matrix & realistic attack-surface assessment |
 | [docs/diagram-01b-fabric-workspace-inventory.drawio](./docs/diagram-01b-fabric-workspace-inventory.drawio) / [.svg](./docs/diagram-01b-fabric-workspace-inventory.svg) | Editable Plain-English End-to-End Flow — Trace a Single Policy Change (D365 → Fabric → Dashboards & Archive) |
 | [docs/diagram-01-data-takeon.drawio](./docs/diagram-01-data-takeon.drawio) / [.svg](./docs/diagram-01-data-takeon.svg) | Editable Diagram 2 — Initial 1/5 vs. 4/5 Data Take-On |
 | [docs/diagram-02-ongoing-deltas-and-archive.drawio](./docs/diagram-02-ongoing-deltas-and-archive.drawio) / [.svg](./docs/diagram-02-ongoing-deltas-and-archive.svg) | Editable Diagram 3 — Ongoing Deltas, Internal Delta Store, Shortcuts & Durable Archive Lifecycle |
