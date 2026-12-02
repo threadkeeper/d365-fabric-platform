@@ -1,115 +1,108 @@
-<mxfile host="app.diagrams.net" modified="2026-12-01T11:40:00.000Z" agent="Contoso Policy Platform Reference Architecture" version="24.7.17" type="device">
-  <diagram id="diagram-01b-fabric-workspace-inventory" name="02 — Fabric Workspaces, ETL, Lakehouses, Tables, Shortcuts and Views">
-    <mxGraphModel dx="1560" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1060" math="0" shadow="0">
+<mxfile host="app.diagrams.net" modified="2026-12-02T07:00:00.000Z" agent="Contoso Policy Platform Reference Architecture" version="24.7.17" type="device">
+  <diagram id="diagram-01b-fabric-workspace-inventory" name="End-to-End Policy Data Flow (D365 to Fabric to Dashboards)">
+    <mxGraphModel dx="1620" dy="970" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="970" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
-        <!-- Header Banner -->
-        <mxCell id="hdr_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B1F3A;strokeColor=none;" vertex="1" parent="1">
-          <mxGeometry x="20" y="14" width="1520" height="72" as="geometry" />
-        </mxCell>
-        <mxCell id="hdr_title" value="Diagram 2: Microsoft Fabric Holistic Workspace, ETL, Lakehouse, Table, Shortcut &amp; View Blueprint" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=19;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="38" y="20" width="1460" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="hdr_sub" value="Exact 1-to-1 inventory of every workspace, folder, pipeline, PySpark notebook, Delta table, OneLake shortcut, SQL view, and Direct Lake BI item in Fabric." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#CFE3F7;" vertex="1" parent="1">
-          <mxGeometry x="38" y="50" width="1460" height="24" as="geometry" />
+        <!-- Header -->
+        <mxCell id="hdr_bg" value="&lt;b&gt;Follow a Single Policy Change: Dynamics 365 to Dashboards &amp;amp; Archive&lt;/b&gt;&lt;br/&gt;Plain-English guide to how live policy updates, legacy history, reporting, and clean-up flow through Microsoft Fabric — with zero duplicate staging." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0B2545;strokeColor=none;align=left;spacingLeft=20;fontColor=#FFFFFF;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="34" y="18" width="1562" height="74" as="geometry" />
         </mxCell>
 
-        <!-- LEFT LANE: Data Origins & External Automation -->
-        <mxCell id="orig_lane" value="&lt;b&gt;DATA ORIGINS &amp;amp; D365 SOURCE&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
-          <mxGeometry x="20" y="102" width="268" height="888" as="geometry" />
+        <!-- Zone 1: D365 -->
+        <mxCell id="z1" value="&lt;b&gt;1. DYNAMICS 365 (ACTIVE 1/5)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontSize=13;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="34" y="160" width="240" height="504" as="geometry" />
         </mxCell>
-        <mxCell id="orig_gen" value="&lt;b&gt;1. Data Generators (CLI / Job)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;generate_policies.py&lt;/b&gt;&lt;br/&gt;• 5,000 policies / 14,200 events&lt;br/&gt;• Splits 4/5 JSONL vs. 1/5 D365&lt;br/&gt;&lt;br/&gt;&lt;b&gt;deploy_schema.py / load_dataverse.py&lt;/b&gt;&lt;br/&gt;• Seeds 1/5 operational slice&lt;br/&gt;&lt;br/&gt;&lt;b&gt;delta-job.ps1 / delta_generator_job.py&lt;/b&gt;&lt;br/&gt;• Continuous 7-type D365 delta job&lt;br/&gt;  (POL-DELTA-* isolated keys)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontSize=11;align=left;spacingLeft=10;fontColor=#1E293B;" vertex="1" parent="1">
-          <mxGeometry x="34" y="142" width="240" height="220" as="geometry" />
+        <mxCell id="s1" value="&lt;b&gt;1. D365 Live Database&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Dynamics 365 SQL&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;An agent creates or updates a single policy (new sale, renewal, or claim).&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Holds active &amp;amp; recent policies&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="48" y="210" width="212" height="154" as="geometry" />
         </mxCell>
-        <mxCell id="orig_d365" value="&lt;b&gt;2. Dynamics 365 / Dataverse (1/5)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;OLTP Tables (Track Changes ON):&lt;/b&gt;&lt;br/&gt;• demo_policy (900+ live)&lt;br/&gt;• demo_policyevent (1,900+ live)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;D365 Internal Delta Store:&lt;/b&gt;&lt;br/&gt;• Native Fabric Link Parquet + _delta_log&lt;br/&gt;• Purged rows → IsDelete=1 (NULL cols)&lt;br/&gt;&lt;br/&gt;&lt;i&gt;Optional D365 Virtual Table (GA):&lt;/i&gt;&lt;br/&gt;Reads dbo.vw_archived_policies_readonly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontSize=11;align=left;spacingLeft=10;fontColor=#1E3A8A;" vertex="1" parent="1">
-          <mxGeometry x="34" y="388" width="240" height="304" as="geometry" />
+        <mxCell id="s2" value="&lt;b&gt;2. D365 Delta Copy&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Built-in Analytics Format&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;D365 automatically writes that change into a fast, ready-to-query copy inside D365.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;No separate data lake export&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="48" y="416" width="212" height="142" as="geometry" />
         </mxCell>
-        <mxCell id="orig_purge" value="&lt;b&gt;3. Verified Purge Runner (Phase 2)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;execute_verified_purge.py&lt;/b&gt;&lt;br/&gt;• DRY_RUN default (--execute required)&lt;br/&gt;• Reads Files/purge_manifests/&amp;lt;id&amp;gt;.json&lt;br/&gt;• Enforces SHA-256 gate + live check&lt;br/&gt;• Deletes &amp;gt;90d rows in Dataverse&lt;br/&gt;• Uploads Files/purge_receipts/&amp;lt;id&amp;gt;.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.8;fontSize=11;align=left;spacingLeft=10;fontColor=#7F1D1D;" vertex="1" parent="1">
-          <mxGeometry x="34" y="718" width="240" height="162" as="geometry" />
-        </mxCell>
-
-        <!-- CENTER ZONE: Core Workspace -->
-        <mxCell id="ws_core" value="&lt;b&gt;FABRIC WORKSPACE 1 (Core): ws-d365-policy-core  |  F2 Capacity • Workspace Identity • 6 Folders&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#ECFDF5;strokeColor=#0F766E;strokeWidth=2.5;fontSize=13;fontColor=#064E3B;" vertex="1" parent="1">
-          <mxGeometry x="314" y="102" width="942" height="888" as="geometry" />
+        <mxCell id="s_lookup" value="&lt;b&gt;HISTORY LOOKUP IN D365&lt;/b&gt;&lt;br/&gt;Agents can still view older policies directly from OneLake." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=1.6;dashed=1;align=left;spacingLeft=10;fontSize=11;fontColor=#4C1D95;" vertex="1" parent="1">
+          <mxGeometry x="48" y="576" width="212" height="72" as="geometry" />
         </mxCell>
 
-        <!-- Folder 00 -->
-        <mxCell id="f00" value="&lt;b&gt;Folder: 00 - Legacy On-Prem Source&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• Lakehouse: &lt;b&gt;lh_legacy_onprem_dynamics&lt;/b&gt; (+ SQL Endpoint)&lt;br/&gt;  [DELTA] onprem_dynamics_policies_5of5 (5,000)&lt;br/&gt;  [DELTA] onprem_dynamics_policy_events_5of5 (14,200)&lt;br/&gt;• Notebook: &lt;b&gt;nb_00_onprem_legacy_split&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontSize=11;align=left;spacingLeft=10;fontColor=#1E293B;" vertex="1" parent="1">
-          <mxGeometry x="330" y="144" width="445" height="122" as="geometry" />
+        <!-- Zone 2: Fabric Link + Legacy -->
+        <mxCell id="z2" value="&lt;b&gt;2. FABRIC LINK (ONELAKE)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=2;fontSize=13;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="344" y="160" width="208" height="292" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;3. OneLake Mirror&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Power Platform Link&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;The native Link in Power Platform exposes D365 delta tables straight into Fabric OneLake.&lt;br/&gt;&lt;br/&gt;&lt;font color=&quot;#991B1B&quot;&gt;&lt;b&gt;Live Mirror Only:&lt;/b&gt; If deleted in D365, it disappears here too.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2DD4BF;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="358" y="214" width="180" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="z_leg" value="&lt;b&gt;LEGACY HISTORY (4/5)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;dashed=1;fontSize=13;fontColor=#166534;" vertex="1" parent="1">
+          <mxGeometry x="344" y="476" width="208" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="&lt;b&gt;L1. Legacy Systems&lt;/b&gt;&lt;br/&gt;&lt;i&gt;One-Time Take-On&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Older closed policies (4/5) load straight to OneLake, skipping D365 completely." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#86EFAC;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="358" y="522" width="180" height="126" as="geometry" />
         </mxCell>
 
-        <!-- Folder 03: Pipelines -->
-        <mxCell id="f03" value="&lt;b&gt;Folder: 03 - Pipelines (Fabric Data Factory)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[PIPELINE] pl_seamless_sync&lt;/b&gt; (15m / On-Demand)&lt;br/&gt;• Runs nb_sync_dataverse_to_onelake (non-destructive MERGE)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[PIPELINE] pl_90d_archive_and_purge&lt;/b&gt; (Two-Phase, dryRun=true)&lt;br/&gt;• 1) nb_sync → 2) nb_archive_90d_and_verify → 3) SHA-256 Gate&lt;br/&gt;  → Purge D365 → 4) nb_reconcile_1of5_5of5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.8;fontSize=11;align=left;spacingLeft=10;fontColor=#0C4A6E;" vertex="1" parent="1">
-          <mxGeometry x="790" y="144" width="450" height="180" as="geometry" />
+        <!-- Zone 3: Core Fabric Workspace -->
+        <mxCell id="z3" value="&lt;b&gt;3. CORE MICROSOFT FABRIC WORKSPACE (BRONZE → SILVER → GOLD)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F8FAFC;strokeColor=#0369A1;strokeWidth=2.2;fontSize=13;fontColor=#0C4A6E;" vertex="1" parent="1">
+          <mxGeometry x="612" y="160" width="638" height="504" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="&lt;b&gt;4. Live Shortcut&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Bronze Entry (Live)&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;A shortcut pulls the live D365 table into our Core Workspace with zero extra files copied." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#38BDF8;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="630" y="214" width="176" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;L2. Bronze Table&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Raw Legacy History&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Raw landing table holding the 4/5 historical policies loaded once from legacy databases." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#86EFAC;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="630" y="476" width="176" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="&lt;b&gt;5. Sync Notebook&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Bronze → Silver Job&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Picks up only new or changed policies, cleans them, and merges them into Silver history.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Adds/Updates — Never Deletes&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="838" y="214" width="186" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="&lt;b&gt;6. Silver Layer&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Complete 5/5 History&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Single, clean, permanent record of every policy — combining live D365 (1/5) and legacy history (4/5).&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Safe Forever:&lt;/b&gt; Stays 100% intact even after D365 clean-up." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=2.2;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="838" y="446" width="186" height="202" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="&lt;b&gt;7. Gold Layer&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Reporting-Ready View&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Shapes the full 5/5 data into clear business KPIs, division splits, and audit summary tables.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;1 Single Physical Copy&lt;/b&gt;&lt;br/&gt;Your policy change lands here ready to view." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2.2;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1056" y="294" width="178" height="252" as="geometry" />
         </mxCell>
 
-        <!-- Folder 02: Notebooks -->
-        <mxCell id="f02" value="&lt;b&gt;Folder: 02 - Notebooks (PySpark ETL — Default LH: lh_policy_unified)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[NOTEBOOK] nb_load_legacy_4of5&lt;/b&gt; — Files/legacy_4of5 → bronze_legacy_*_4of5&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[NOTEBOOK] nb_sync_dataverse_to_onelake&lt;/b&gt; — shortcut_dv_* (IsDelete=false, &quot;&quot;→NULL)&lt;br/&gt;  + Bronze 4/5 → MERGE silver_*_5of5 → gold_policies_unified, watermarks, metrics&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[NOTEBOOK] nb_archive_90d_and_verify&lt;/b&gt; — &amp;gt;90d → archive_*_cold + distributed SHA-256&lt;br/&gt;  → archive_audit_ledger + Files/purge_manifests/&amp;lt;batch&amp;gt;.json&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[NOTEBOOK] nb_reconcile_1of5_5of5&lt;/b&gt; — Files/purge_receipts → sets in_dataverse=false,&lt;br/&gt;  verifies 4 zero-loss invariants (EDGE89 kept, EDGE91 archived) → RECONCILED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;align=left;spacingLeft=10;fontColor=#1E3A8A;" vertex="1" parent="1">
-          <mxGeometry x="790" y="338" width="450" height="314" as="geometry" />
+        <!-- Zone 4: Dashboards & Consumers -->
+        <mxCell id="z4" value="&lt;b&gt;4. DASHBOARDS &amp;amp; BUSINESS USERS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontSize=13;fontColor=#4C1D95;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="160" width="274" height="504" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="&lt;b&gt;8. Power BI Dashboards&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Direct Lake Reporting&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Reads directly from the Gold layer in OneLake — your policy update appears live with no duplicate copies." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=2.2;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="210" width="238" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="s_div" value="&lt;b&gt;Division Workspaces&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Zero-Copy OneLake Shortcuts&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Each business unit sees its own slice via a shortcut — stored once, governed per BU." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8B5CF6;strokeWidth=1.8;dashed=1;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="394" width="238" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ai" value="&lt;b&gt;Ad-Hoc Analytics &amp;amp; AI&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Future-Ready 5/5 History&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;Full history is ready for SQL, data science, and AI without impacting D365 speed." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.6;dashed=1;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="540" width="238" height="108" as="geometry" />
         </mxCell>
 
-        <!-- Folder 01: Data -->
-        <mxCell id="f01_group" value="&lt;b&gt;Folder: 01 - Data (Lakehouses, Shortcuts, Delta Tables &amp;amp; SQL Views)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=2;fontSize=12;fontColor=#0F766E;" vertex="1" parent="1">
-          <mxGeometry x="330" y="278" width="445" height="698" as="geometry" />
+        <!-- Zone 5: Automated Archive & Clean-Up -->
+        <mxCell id="z5" value="&lt;b&gt;AUTOMATED ARCHIVE &amp;amp; D365 CLEAN-UP ROUTE — Keeps Dynamics 365 Lean (~1/5) While Keeping 100% History Safe in OneLake&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontSize=13;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="34" y="720" width="1562" height="162" as="geometry" />
         </mxCell>
-        <mxCell id="lh_link" value="&lt;b&gt;lh_dataverse_link (dataverse_&amp;lt;org&amp;gt;_cds2_workspace_...)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Managed by Link to Microsoft Fabric (+ SQL Endpoint)&lt;/i&gt;&lt;br/&gt;[SHORTCUT] demo_policy → D365 Internal Delta Store&lt;br/&gt;[SHORTCUT] demo_policyevent → D365 Internal Delta Store&lt;br/&gt;&lt;font color=&quot;#991B1B&quot;&gt;&lt;b&gt;⚠ Purged rows become IsDelete=1 tombstones (NOT 5/5 archive)&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.6;fontSize=10.5;align=left;spacingLeft=10;fontColor=#134E4A;" vertex="1" parent="1">
-          <mxGeometry x="342" y="310" width="421" height="104" as="geometry" />
+        <mxCell id="sa" value="&lt;b&gt;A. Archive &amp;amp; Verify Notebook&lt;/b&gt;&lt;br/&gt;Finds closed policies past your business retention rule, copies them to archive, and checks 100% match." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="796" y="768" width="268" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="lh_unified" value="&lt;b&gt;lh_policy_unified (Durable 5/5 Medallion Lakehouse + SQL Endpoint)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;A. Inbound Shortcuts (/Tables):&lt;/b&gt;&lt;br/&gt;• [SHORTCUT] shortcut_dv_demo_policy &amp;amp; shortcut_dv_demo_policyevent&lt;br/&gt;&lt;br/&gt;&lt;b&gt;B. Bronze Layer (4/5 Legacy History):&lt;/b&gt;&lt;br/&gt;• [DELTA] bronze_legacy_policies_4of5 (4,000) &amp;amp; bronze_legacy_events_4of5 (12,000)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;C. Silver Layer (Durable 5/5 — CDF Enabled, Zero Purge Deletes):&lt;/b&gt;&lt;br/&gt;• [DELTA] silver_policies_5of5 (5,000+) &amp;amp; silver_policy_events_5of5 (14,200+)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;D. Gold Layer &amp;amp; SQL View (Direct Lake + Shortcuts + D365 Virtual Table):&lt;/b&gt;&lt;br/&gt;• [DELTA] gold_policies_unified &amp;amp; gold_footprint_metrics&lt;br/&gt;• [SQL VIEW] dbo.vw_archived_policies_readonly (WHERE in_dataverse = 0)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;E. Cold Archive, Audit Ledger &amp;amp; Sync Control:&lt;/b&gt;&lt;br/&gt;• [DELTA] archive_policies_cold (partitioned archive_year_month)&lt;br/&gt;• [DELTA] archive_policy_events_cold &amp;amp; archive_audit_ledger (SHA-256)&lt;br/&gt;• [DELTA] sync_control_watermarks &amp;amp; sync_run_log&lt;br/&gt;&lt;br/&gt;&lt;b&gt;F. OneLake Files (/Files):&lt;/b&gt;&lt;br/&gt;• [FILES] Files/legacy_4of5/ • Files/purge_manifests/ • Files/purge_receipts/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontSize=10.8;align=left;spacingLeft=10;fontColor=#78350F;" vertex="1" parent="1">
-          <mxGeometry x="342" y="424" width="421" height="540" as="geometry" />
+        <mxCell id="sb" value="&lt;b&gt;B. Cold Archive &amp;amp; Audit Log&lt;/b&gt;&lt;br/&gt;Low-cost permanent OneLake storage plus a verification receipt proving every single record is safely saved." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="460" y="768" width="268" height="98" as="geometry" />
         </mxCell>
-
-        <!-- Folder 04: Reporting -->
-        <mxCell id="f04" value="&lt;b&gt;Folder: 04 - Reporting (Direct Lake BI)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[DIRECT LAKE] sm_policy_platform_5of5&lt;/b&gt; (Semantic Model)&lt;br/&gt;• Tables: gold_policies_unified, gold_footprint_metrics, archive_audit_ledger,&lt;br/&gt;  silver_policy_events_5of5, sync_run_log (+ 14 DAX KPI measures)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[REPORT] rpt_d365_onelake_policy_platform&lt;/b&gt; (4-Page PBIR)&lt;br/&gt;• P1: 1/5 vs 5/5 Footprint  |  P2: Live Sync &amp;amp; Delta Monitor&lt;br/&gt;• P3: 90-Day SHA-256 Audit  |  P4: Multi-Division 5/5 Portfolio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=1.8;fontSize=11;align=left;spacingLeft=10;fontColor=#4C1D95;" vertex="1" parent="1">
-          <mxGeometry x="790" y="666" width="450" height="206" as="geometry" />
+        <mxCell id="sc" value="&lt;b&gt;C. Verified D365 Clean-Up&lt;/b&gt;&lt;br/&gt;Only after Step B confirms 100% match are aged policies removed from Dynamics 365 to free space — history stays in OneLake." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;align=left;spacingLeft=10;fontSize=11.5;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="58" y="768" width="330" height="98" as="geometry" />
         </mxCell>
 
-        <!-- Folder 05: Apps and Functions -->
-        <mxCell id="f05" value="&lt;b&gt;Folder: 05 - Apps and Functions (Optional Write-Back)&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;dataverse_on_demand_upsert.py&lt;/b&gt; (Python 3.11 User Data Function)&lt;br/&gt;• Or Fabric Data Factory Dataverse Copy Activity (Upsert)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;dashed=1;fontSize=11;align=left;spacingLeft=10;fontColor=#334155;" vertex="1" parent="1">
-          <mxGeometry x="790" y="886" width="450" height="90" as="geometry" />
-        </mxCell>
-
-        <!-- RIGHT LANE: Division Consumer Workspace -->
-        <mxCell id="ws_div" value="&lt;b&gt;FABRIC WORKSPACE 2 (Consumer)&lt;/b&gt;&lt;br/&gt;ws-division-auto-analytics" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=2.2;fontSize=12.5;fontColor=#4C1D95;" vertex="1" parent="1">
-          <mxGeometry x="1282" y="102" width="258" height="888" as="geometry" />
-        </mxCell>
-        <mxCell id="div_lh" value="&lt;b&gt;Folder: 01 - Data&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;lh_division_auto&lt;/b&gt; (+ SQL Endpoint)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;[SHORTCUT] gold_policies_unified&lt;/b&gt;&lt;br/&gt;Zero-copy OneLake shortcut pointing to&lt;br/&gt;ws-d365-policy-core / lh_policy_unified&lt;br/&gt;&lt;br/&gt;• Full 5,000+ unified 5/5 history&lt;br/&gt;• Live POL-DELTA-* immediately visible&lt;br/&gt;• Storage billed ONCE in Core&lt;br/&gt;• Compute billed to Division capacity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=1.8;fontSize=11;align=left;spacingLeft=10;fontColor=#4C1D95;" vertex="1" parent="1">
-          <mxGeometry x="1296" y="164" width="230" height="270" as="geometry" />
-        </mxCell>
-        <mxCell id="div_sql" value="&lt;b&gt;SQL Endpoint Verification Kit&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;footprint_kpis.sql&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;verify_baseline.sql&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;verify_ongoing_deltas.sql&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;All filter COALESCE(IsDelete,0)=0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.5;fontSize=11;align=left;spacingLeft=10;fontColor=#0C4A6E;" vertex="1" parent="1">
-          <mxGeometry x="1296" y="460" width="230" height="170" as="geometry" />
-        </mxCell>
-
-        <!-- Key Lineage Edges -->
-        <mxCell id="e1" value="1/5 Seed + Live Deltas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;fontSize=10;fontColor=#1D4ED8;" edge="1" parent="1" source="orig_gen" target="orig_d365">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e2" value="Fabric Link" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0D9488;strokeWidth=2.4;fontSize=10;fontColor=#0F766E;" edge="1" parent="1" source="orig_d365" target="lh_link">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e3" value="Shortcut" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#0D9488;strokeWidth=2;fontSize=10;fontColor=#0F766E;" edge="1" parent="1" source="lh_link" target="lh_unified">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e4" value="Triggers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0369A1;strokeWidth=2;fontSize=10;fontColor=#0369A1;" edge="1" parent="1" source="f03" target="f02">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e5" value="MERGE &amp; Archive" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=2;fontSize=10;fontColor=#1D4ED8;" edge="1" parent="1" source="f02" target="lh_unified">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e6" value="Direct Lake" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6D28D9;strokeWidth=2.2;fontSize=10;fontColor=#6D28D9;" edge="1" parent="1" source="lh_unified" target="f04">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e7" value="Zero-Copy Shortcut" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#0D9488;strokeWidth=2.2;fontSize=10;fontColor=#0F766E;" edge="1" parent="1" source="lh_unified" target="div_lh">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e8" value="Manifests / Receipts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#B91C1C;strokeWidth=2;fontSize=10;fontColor=#B91C1C;" edge="1" parent="1" source="lh_unified" target="orig_purge">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e9" value="Verified DELETE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#B91C1C;strokeWidth=2;fontSize=10;fontColor=#B91C1C;" edge="1" parent="1" source="orig_purge" target="orig_d365">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
+        <!-- Primary Edges -->
+        <mxCell id="e12" value="Auto-captured change" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#1E3A8A;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e23" value="Power Platform Link" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#0F766E;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e34" value="Shortcut" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#0369A1;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e45" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2.5;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e56" value="Merges changes" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#1E3A8A;" edge="1" parent="1" source="s5" target="s6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="el12" value="One-time" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#15803D;strokeWidth=2.2;dashed=1;fontSize=11;fontStyle=1;fontColor=#15803D;" edge="1" parent="1" source="l1" target="l2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="el26" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#15803D;strokeWidth=2.2;dashed=1;" edge="1" parent="1" source="l2" target="s6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e67" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2.5;" edge="1" parent="1" source="s6" target="s7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e78" value="Direct Lake" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1D4ED8;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#6D28D9;" edge="1" parent="1" source="s7" target="s8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7d" value="Shortcut" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#6D28D9;strokeWidth=2;dashed=1;fontSize=11;fontStyle=1;fontColor=#6D28D9;" edge="1" parent="1" source="s7" target="s_div"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7a" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#6D28D9;strokeWidth=2;dashed=1;" edge="1" parent="1" source="s7" target="s_ai"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6a" value="Aged policies past cutoff" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#92400E;" edge="1" parent="1" source="s6" target="sa"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eab" value="Verify" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#92400E;" edge="1" parent="1" source="sa" target="sb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ebc" value="Approved" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=2.5;fontSize=11;fontStyle=1;fontColor=#92400E;" edge="1" parent="1" source="sb" target="sc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ec1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#B45309;strokeWidth=2.5;" edge="1" parent="1" source="sc" target="s1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="16" y="817" /><mxPoint x="16" y="286" /></Array></mxGeometry></mxCell>
+        <mxCell id="e7l" value="Read-only lookup back into D365" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#6D28D9;strokeWidth=2;dashed=1;fontSize=11;fontStyle=1;fontColor=#5B21B6;" edge="1" parent="1" source="s7" target="s_lookup"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1145" y="690" /><mxPoint x="154" y="690" /></Array></mxGeometry></mxCell>
       </root>
     </mxGraphModel>
   </diagram>

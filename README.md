@@ -9,28 +9,36 @@ An open-source, 100% synthetic reference architecture and repeatable live demo p
 
 ---
 
-## 1. Diagram 1 — Initial Data Take-On (One-Time 1/5 vs. 4/5 Split)
+## 1. End-to-End Policy Data Flow — Follow a Single Policy Change (Front & Center)
 
-![Diagram 1: Initial Data Take-On — Splitting Legacy 5/5 History into 1/5 Operational D365 and 4/5 Direct OneLake](./docs/diagram-01-data-takeon.svg)
+![Follow a Single Policy Change: Dynamics 365 to Dashboards & Archive](./docs/diagram-01b-fabric-workspace-inventory.svg)
+
+> **Editable Draw.io Source**: Open or customize [docs/diagram-01b-fabric-workspace-inventory.drawio](./docs/diagram-01b-fabric-workspace-inventory.drawio) directly in [diagrams.net](https://app.diagrams.net) or the VS Code Draw.io Integration extension.
+
+### Trace a Single Policy Change (Steps 1 → 8)
+1. **D365 Live Database (SQL)** → **D365 Delta Copy**: An agent saves or updates a policy in Dynamics 365, and D365 automatically writes an analytics-ready delta copy in the background.
+2. **Power Platform Link to Microsoft Fabric** → **OneLake Mirror**: The native link exposes your live D365 tables directly inside OneLake with zero staging accounts or file exports.
+3. **OneLake Shortcut** → **Core Fabric Workspace (Bronze Entry)**: A zero-copy shortcut brings live D365 changes into your Core Workspace alongside the one-time **Bronze Table** of 4/5 legacy history.
+4. **Sync Notebook (Bronze → Silver)** → **Silver Layer (All 5/5 History)**: Picks up only new or updated policies and merges them into permanent history — **adds & updates only, never deletes history**.
+5. **Gold Layer** → **Power BI Dashboards (Direct Lake)** & **Division Workspaces**: Organises complete 5/5 history into reporting-ready tables powering live dashboards, zero-copy business division shortcuts, and read-only **D365 Historical Lookup**.
+6. **Automated Archive & D365 Clean-Up Loop (Steps A → C)**: Closed policies past your business retention rule are copied to low-cost OneLake cold archive, 100% verified, and only then removed from Dynamics 365 to free database space. *(The 90-day cutoff used in this demo is illustrative — production follows your own business rules.)*
+
+---
+
+## 2. Diagram 2 — Initial Data Take-On (One-Time 1/5 vs. 4/5 Split)
+
+![Diagram 2: Initial Data Take-On — Splitting Legacy 5/5 History into 1/5 Operational D365 and 4/5 Direct OneLake](./docs/diagram-01-data-takeon.svg)
 
 > **Editable Draw.io Source**: Open or customize [docs/diagram-01-data-takeon.drawio](./docs/diagram-01-data-takeon.drawio) directly in [diagrams.net](https://app.diagrams.net) or the VS Code Draw.io Integration extension.
 
 ### How Initial Data Take-On Works
-1. **Split Legacy 5/5 Data Before Migrating (`end_date < today - 90 days`)**: Never migrate 80% historical records into expensive Dataverse transactional storage only to archive them immediately.
-2. **Route 1/5 Active + ≤90-Day Grace → Dynamics 365 / Dataverse**: Load only the active operational cohort (`demo_policy`, `demo_policyevent` with **Track Changes enabled**) via OP2OL (CRM v9.0+) or Fabric Data Factory Dataverse Upsert.
-3. **Route 4/5 Historical (>90 Days) → OneLake Directly**: Load the 80% historical slice straight from legacy on-premises SQL into OneLake (`bronze_legacy_policies_4of5`) via **Fabric SQL Server Mirroring** (free replication compute + up to 1 TB free mirrored storage per purchased CU) or **Copy Job** — **completely bypassing Dataverse DB capacity and API limits**.
+1. **Split Legacy 5/5 Data Before Migrating (`end_date < today - retention cutoff`)**: Never migrate 80% historical records into expensive Dataverse transactional storage only to archive them immediately.
+2. **Route 1/5 Active + Recent Grace → Dynamics 365 / Dataverse**: Load only the active operational cohort (`demo_policy`, `demo_policyevent` with **Track Changes enabled**) via OP2OL (CRM v9.0+) or Fabric Data Factory Dataverse Upsert.
+3. **Route 4/5 Historical → OneLake Directly**: Load the 80% historical slice straight from legacy on-premises SQL into OneLake (`bronze_legacy_policies_4of5`) via **Fabric SQL Server Mirroring** (free replication compute + up to 1 TB free mirrored storage per purchased CU) or **Copy Job** — **completely bypassing Dataverse DB capacity and API limits**.
 4. **Enable Link to Microsoft Fabric (D365 Internal Delta Store → OneLake Shortcuts)**: Dataverse builds an internal, compressed **Delta Parquet + `_delta_log`** replica (`<Table>-Analytics`, ~5×–8× compression) inside the Dataverse governance boundary and exposes it in Fabric (`lh_dataverse_link`) via **zero-copy OneLake Shortcuts** using secretless **Entra Workspace Identity**.
 5. **Unify 4/5 + 1/5 into Durable `lh_policy_unified`**: Seed `silver_policies_5of5` from the 4/5 Bronze legacy tables, merge the 1/5 live Dataverse shortcuts, and materialize `gold_policies_unified` for **Power BI Direct Lake**, **Multi-Division Zero-Copy Shortcuts**, and optional read-only **D365 Virtual Tables**.
 
----
-
-## 2. Diagram 2 — Holistic Fabric Workspace, ETL, Lakehouse, Table, Shortcut & View Map
-
-![Diagram 2: Microsoft Fabric Holistic Workspace, ETL, Lakehouse, Table, Shortcut and View Blueprint](./docs/diagram-01b-fabric-workspace-inventory.svg)
-
-> **Editable Draw.io Source**: Open or customize [docs/diagram-01b-fabric-workspace-inventory.drawio](./docs/diagram-01b-fabric-workspace-inventory.drawio) directly in [diagrams.net](https://app.diagrams.net) or the VS Code Draw.io Integration extension.
-
-### 1-to-1 Inventory of What You See in Microsoft Fabric
+### 1-to-1 Technical Inventory of What You See in Microsoft Fabric
 
 | Workspace | Folder | Fabric Item | Tables / Shortcuts / Views / Files Inside | Data Origin & ETL Role |
 |---|---|---|---|---|
@@ -107,8 +115,8 @@ python -m unittest discover -s tests -p "test_*.py" -v
 
 | Resource | Purpose |
 |---|---|
-| [docs/diagram-01-data-takeon.drawio](./docs/diagram-01-data-takeon.drawio) / [.svg](./docs/diagram-01-data-takeon.svg) | Editable Diagram 1 — Initial 1/5 vs. 4/5 Data Take-On |
-| [docs/diagram-01b-fabric-workspace-inventory.drawio](./docs/diagram-01b-fabric-workspace-inventory.drawio) / [.svg](./docs/diagram-01b-fabric-workspace-inventory.svg) | Editable Diagram 2 — Holistic Fabric Workspace, ETL, Lakehouses, Tables, Shortcuts & Views Map |
+| [docs/diagram-01b-fabric-workspace-inventory.drawio](./docs/diagram-01b-fabric-workspace-inventory.drawio) / [.svg](./docs/diagram-01b-fabric-workspace-inventory.svg) | Editable Plain-English End-to-End Flow — Trace a Single Policy Change (D365 → Fabric → Dashboards & Archive) |
+| [docs/diagram-01-data-takeon.drawio](./docs/diagram-01-data-takeon.drawio) / [.svg](./docs/diagram-01-data-takeon.svg) | Editable Diagram 2 — Initial 1/5 vs. 4/5 Data Take-On |
 | [docs/diagram-02-ongoing-deltas-and-archive.drawio](./docs/diagram-02-ongoing-deltas-and-archive.drawio) / [.svg](./docs/diagram-02-ongoing-deltas-and-archive.svg) | Editable Diagram 3 — Ongoing Deltas, Internal Delta Store, Shortcuts & 90-Day Archive |
 | [docs/architecture-decisions.md](./docs/architecture-decisions.md) | Architecture Decision Records (Fabric Link vs. Synapse, Purge vs. LTR, Shortcuts, Write-Back) |
 | [docs/demo-runbook.md](./docs/demo-runbook.md) | 5-minute executive live demo walkthrough, verification queries & pre-staged fallbacks |

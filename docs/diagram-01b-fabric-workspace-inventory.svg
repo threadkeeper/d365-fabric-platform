@@ -1,439 +1,371 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1060" width="1560" height="1060" role="img" aria-label="Diagram 2: Holistic Microsoft Fabric Workspace, Lakehouse, ETL Pipeline, Notebook, Table, Shortcut and View Map">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 970" width="1620" height="970" role="img" aria-label="End-to-End Policy Data Flow: From Dynamics 365 Through Microsoft Fabric to Dashboards and Archive">
   <defs>
     <style>
-      .font { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
-      .mono { font-family: "Cascadia Code", Consolas, "Courier New", monospace; }
-      .title { font-size: 20px; font-weight: 700; fill: #FFFFFF; }
-      .sub { font-size: 12.2px; fill: #CFE3F7; }
-      .ws-hdr { font-size: 13.5px; font-weight: 700; }
-      .folder-hdr { font-size: 12.2px; font-weight: 700; }
-      .box-title { font-size: 12.5px; font-weight: 700; }
-      .box-sub { font-size: 10.8px; font-style: italic; }
-      .item { font-size: 11px; }
-      .item-mono { font-size: 10.6px; font-weight: 600; }
-      .badge { font-size: 9.2px; font-weight: 700; }
-      .edge-lbl { font-size: 10.5px; font-weight: 700; }
-      .foot { font-size: 11.2px; fill: #1E293B; }
+      .f { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
+      .hdr-title { font-size: 22px; font-weight: 700; fill: #FFFFFF; }
+      .hdr-sub { font-size: 13.5px; fill: #DBEAFE; }
+      .zone-lbl { font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .card-tag { font-size: 11px; font-weight: 700; }
+      .card-body { font-size: 11.8px; fill: #334155; }
+      .step-num { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .edge-pill { font-size: 11px; font-weight: 700; }
+      .leg-txt { font-size: 12px; font-weight: 600; fill: #1E293B; }
+      .note-txt { font-size: 11.8px; fill: #1E293B; }
     </style>
-    <linearGradient id="hdrGradInv" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0B1F3A"/>
-      <stop offset="60%" stop-color="#113863"/>
+
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B2545"/>
+      <stop offset="55%" stop-color="#134074"/>
       <stop offset="100%" stop-color="#0E7490"/>
     </linearGradient>
-    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
       <path d="M0 1 L10 5 L0 9 Z" fill="#1D4ED8"/>
     </marker>
-    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1 L10 5 L0 9 Z" fill="#0D9488"/>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#15803D"/>
     </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1 L10 5 L0 9 Z" fill="#047857"/>
-    </marker>
-    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
       <path d="M0 1 L10 5 L0 9 Z" fill="#B45309"/>
     </marker>
-    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
       <path d="M0 1 L10 5 L0 9 Z" fill="#6D28D9"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 1 L10 5 L0 9 Z" fill="#B91C1C"/>
     </marker>
   </defs>
 
-  <rect width="1560" height="1060" fill="#FFFFFF"/>
+  <!-- Canvas Background -->
+  <rect width="1620" height="970" fill="#FFFFFF"/>
 
-  <!-- HEADER BANNER -->
-  <rect x="20" y="14" width="1520" height="72" rx="8" fill="url(#hdrGradInv)"/>
-  <rect x="20" y="82" width="1520" height="4" rx="2" fill="#38BDF8"/>
-  <text x="38" y="44" class="font title">Diagram 2: Microsoft Fabric Holistic Workspace, ETL, Lakehouse, Table, Shortcut &amp; View Blueprint</text>
-  <text x="38" y="68" class="font sub">Exact 1-to-1 inventory of every workspace, folder, pipeline, PySpark notebook, Delta table, OneLake shortcut, SQL view, and Direct Lake BI item in Fabric.</text>
+  <!-- ==================== HEADER BANNER ==================== -->
+  <rect x="34" y="18" width="1562" height="74" rx="10" fill="url(#hdrGrad)"/>
+  <rect x="34" y="88" width="1562" height="4" rx="2" fill="#38BDF8"/>
+  <text x="56" y="49" class="f hdr-title">Follow a Single Policy Change: Dynamics 365 to Dashboards &amp; Archive</text>
+  <text x="56" y="74" class="f hdr-sub">Plain-English guide to how live policy updates, legacy history, reporting, and clean-up flow through Microsoft Fabric — with zero duplicate staging.</text>
 
-  <!-- ==================== LEFT LANE: DATA ORIGINS & EXTERNAL AUTOMATION ==================== -->
-  <rect x="20" y="102" width="268" height="888" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
-  <text x="34" y="126" class="font ws-hdr" fill="#0F172A">DATA ORIGINS &amp; D365 SOURCE</text>
+  <!-- ==================== ROUTE LEGEND BAR ==================== -->
+  <rect x="34" y="104" width="1562" height="40" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="54" y="128" class="f leg-txt" fill="#475569">TRACE THE ROUTES:</text>
 
-  <!-- Origin 1: Synthetic Generator & On-Demand Delta Job -->
-  <rect x="34" y="142" width="240" height="220" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
-  <rect x="34" y="142" width="240" height="26" rx="6" fill="#334155"/>
-  <text x="44" y="159" class="font box-title" fill="#FFFFFF">1. Data Generators (CLI / Job)</text>
-  <text x="44" y="186" class="mono item-mono" fill="#0F172A">generate_policies.py</text>
-  <text x="44" y="201" class="font item" fill="#475569">• Deterministic 5,000 policies / 14,200 events</text>
-  <text x="44" y="216" class="font item" fill="#475569">• Splits 4/5 JSONL vs. 1/5 Dataverse JSON</text>
-  <line x1="44" y1="226" x2="262" y2="226" stroke="#E2E8F0"/>
-  <text x="44" y="244" class="mono item-mono" fill="#1D4ED8">deploy_schema.py / load_dataverse.py</text>
-  <text x="44" y="259" class="font item" fill="#475569">• Seeds 1/5 operational slice into D365</text>
-  <line x1="44" y1="269" x2="262" y2="269" stroke="#E2E8F0"/>
-  <text x="44" y="287" class="mono item-mono" fill="#B45309">delta-job.ps1 / delta_generator_job.py</text>
-  <text x="44" y="302" class="font item" fill="#475569">• Continuous on-demand D365 delta stream</text>
-  <text x="44" y="317" class="font item" fill="#475569">• Emits all 7 delta types (POL-DELTA-*):</text>
-  <text x="44" y="332" class="font item" fill="#475569">  Insert, Update, Child Event, NULL/Empty,</text>
-  <text x="44" y="347" class="font item" fill="#475569">  &lt;=90d Grace, &gt;90d Archive, Hard Delete</text>
+  <line x1="206" y1="124" x2="248" y2="124" stroke="#1D4ED8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <text x="258" y="128" class="f leg-txt">Live Policy Change (Steps 1 to 8)</text>
 
-  <!-- Origin 2: Dynamics 365 / Dataverse Sandbox -->
-  <rect x="34" y="388" width="240" height="304" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-  <rect x="34" y="388" width="240" height="28" rx="6" fill="#1D4ED8"/>
-  <text x="44" y="407" class="font box-title" fill="#FFFFFF">2. Dynamics 365 / Dataverse (1/5)</text>
-  <text x="44" y="434" class="font item" fill="#1E3A8A" font-weight="700">Live OLTP Tables (Track Changes ON):</text>
-  <rect x="44" y="444" width="220" height="44" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
-  <text x="52" y="460" class="mono item-mono" fill="#1E3A8A">demo_policy</text>
-  <text x="52" y="476" class="font item" fill="#475569">Alt Key: demo_policynumber (900+ live)</text>
-  <rect x="44" y="494" width="220" height="44" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
-  <text x="52" y="510" class="mono item-mono" fill="#1E3A8A">demo_policyevent</text>
-  <text x="52" y="526" class="font item" fill="#475569">Alt Key: demo_eventcode (1,900+ live)</text>
+  <line x1="510" y1="124" x2="552" y2="124" stroke="#15803D" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrGreen)"/>
+  <text x="562" y="128" class="f leg-txt">One-Time Legacy History Load</text>
 
-  <rect x="44" y="548" width="220" height="72" rx="4" fill="#DBEAFE" stroke="#005A9E" stroke-width="1.5"/>
-  <text x="52" y="564" class="font box-title" fill="#0B1F3A">D365 Internal Delta Store</text>
-  <text x="52" y="580" class="font item" fill="#1E3A8A">• Native Link to Microsoft Fabric engine</text>
-  <text x="52" y="595" class="font item" fill="#1E3A8A">• Delta Parquet + _delta_log (1/5 only)</text>
-  <text x="52" y="610" class="font item" fill="#B91C1C">• Purged rows → IsDelete=1 (NULL cols)</text>
+  <line x1="802" y1="124" x2="844" y2="124" stroke="#B45309" stroke-width="3" marker-end="url(#arrAmber)"/>
+  <text x="854" y="128" class="f leg-txt">Archive &amp; D365 Clean-Up Loop (A to C)</text>
 
-  <rect x="44" y="628" width="220" height="54" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-dasharray="4,3"/>
-  <text x="52" y="644" class="font item" fill="#5B21B6" font-weight="700">Optional D365 Virtual Table (GA)</text>
-  <text x="52" y="659" class="font item" fill="#4C1D95">Reads dbo.vw_archived_policies_readonly</text>
-  <text x="52" y="674" class="font item" fill="#4C1D95">($0 Dataverse DB for &gt;90d lookup)</text>
+  <line x1="1156" y1="124" x2="1198" y2="124" stroke="#6D28D9" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arrPurple)"/>
+  <text x="1208" y="128" class="f leg-txt">Zero-Copy Division Sharing &amp; D365 Lookup</text>
 
-  <!-- Origin 3: Verified Purge Runner -->
-  <rect x="34" y="718" width="240" height="162" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
-  <rect x="34" y="718" width="240" height="26" rx="6" fill="#B91C1C"/>
-  <text x="44" y="735" class="font box-title" fill="#FFFFFF">3. Verified Purge Runner (Phase 2)</text>
-  <text x="44" y="762" class="mono item-mono" fill="#7F1D1D">execute_verified_purge.py</text>
-  <text x="44" y="778" class="font item" fill="#7F1D1D">• DRY_RUN by default (--execute required)</text>
-  <text x="44" y="794" class="font item" fill="#7F1D1D">• Reads Files/purge_manifests/&lt;id&gt;.json</text>
-  <text x="44" y="810" class="font item" fill="#7F1D1D">• Gate: VERIFIED_READY_FOR_PURGE +</text>
-  <text x="44" y="825" class="font item" fill="#7F1D1D">  SHA-256 match + live reactivation guard</text>
-  <text x="44" y="841" class="font item" fill="#7F1D1D">• Deletes &gt;90d rows in Dataverse API</text>
-  <text x="44" y="857" class="font item" fill="#7F1D1D">• Uploads Files/purge_receipts/&lt;id&gt;.json</text>
+  <!-- ==================== ZONE CONTAINERS ==================== -->
+  <!-- Zone 1: Dynamics 365 (x=34..274, w=240) -->
+  <rect x="34" y="160" width="240" height="504" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="34" y="160" width="240" height="34" rx="10" fill="#1D4ED8"/>
+  <rect x="34" y="182" width="240" height="12" fill="#1D4ED8"/>
+  <text x="48" y="182" class="f zone-lbl" fill="#FFFFFF">1. DYNAMICS 365 (ACTIVE 1/5)</text>
 
-  <!-- Origin 4: Cost / Governance Note -->
-  <rect x="34" y="896" width="240" height="80" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
-  <text x="44" y="915" class="font box-title" fill="#78350F">Key Architecture Guarantee</text>
-  <text x="44" y="932" class="font item" fill="#78350F">• Zero ADLS Gen2 staging accounts</text>
-  <text x="44" y="947" class="font item" fill="#78350F">• Zero Azure Synapse Spark pools</text>
-  <text x="44" y="962" class="font item" fill="#78350F">• Secretless Entra Workspace Identity</text>
+  <!-- Zone 2: Fabric Link Ingestion (x=344..552, w=208) -->
+  <rect x="344" y="160" width="208" height="292" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <rect x="344" y="160" width="208" height="34" rx="10" fill="#0F766E"/>
+  <rect x="344" y="182" width="208" height="12" fill="#0F766E"/>
+  <text x="358" y="182" class="f zone-lbl" fill="#FFFFFF">2. FABRIC LINK (ONELAKE)</text>
 
-  <!-- ==================== CENTER ZONE: CORE FABRIC WORKSPACE ==================== -->
-  <rect x="314" y="102" width="942" height="888" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="2.4"/>
-  <rect x="314" y="102" width="942" height="30" rx="8" fill="#0F766E"/>
-  <text x="330" y="122" class="font ws-hdr" fill="#FFFFFF">FABRIC WORKSPACE 1 (Core): ws-d365-policy-core  |  Dedicated F2 Capacity • Workspace Identity Auth • 6 Folders</text>
+  <!-- Legacy Box below Zone 2 (x=344..552, w=208) -->
+  <rect x="344" y="476" width="208" height="188" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="344" y="476" width="208" height="32" rx="10" fill="#15803D"/>
+  <rect x="344" y="496" width="208" height="12" fill="#15803D"/>
+  <text x="358" y="497" class="f zone-lbl" fill="#FFFFFF">LEGACY HISTORY (4/5)</text>
 
-  <!-- FOLDER 00: Legacy On-Prem Source -->
-  <rect x="330" y="144" width="445" height="122" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-  <rect x="330" y="144" width="445" height="24" rx="6" fill="#475569"/>
-  <text x="340" y="160" class="font folder-hdr" fill="#FFFFFF">Folder: 00 - Legacy On-Prem Source  (Simulated Legacy Take-On)</text>
+  <!-- Zone 3: Core Fabric Analytics Workspace (x=612..1250, w=638) -->
+  <rect x="612" y="160" width="638" height="504" rx="10" fill="#F8FAFC" stroke="#0369A1" stroke-width="2.2"/>
+  <rect x="612" y="160" width="638" height="34" rx="10" fill="#0369A1"/>
+  <rect x="612" y="182" width="638" height="12" fill="#0369A1"/>
+  <text x="630" y="182" class="f zone-lbl" fill="#FFFFFF">3. CORE MICROSOFT FABRIC WORKSPACE (BRONZE → SILVER → GOLD)</text>
 
-  <rect x="342" y="176" width="236" height="80" rx="5" fill="#F8FAFC" stroke="#475569"/>
-  <text x="350" y="192" class="mono item-mono" fill="#0F172A">lh_legacy_onprem_dynamics</text>
-  <text x="350" y="206" class="font box-sub" fill="#64748B">Lakehouse + SQL Endpoint (5/5 Pre-Split)</text>
-  <rect x="350" y="214" width="42" height="14" rx="3" fill="#047857"/><text x="371" y="224" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="398" y="224" class="mono item" fill="#1E293B">onprem_dynamics_policies_5of5</text>
-  <rect x="350" y="233" width="42" height="14" rx="3" fill="#047857"/><text x="371" y="243" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="398" y="243" class="mono item" fill="#1E293B">onprem_dynamics_policy_events_5of5</text>
+  <!-- Zone 4: Dashboards & Consumers (x=1322..1596, w=274) -->
+  <rect x="1322" y="160" width="274" height="504" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="1322" y="160" width="274" height="34" rx="10" fill="#6D28D9"/>
+  <rect x="1322" y="182" width="274" height="12" fill="#6D28D9"/>
+  <text x="1338" y="182" class="f zone-lbl" fill="#FFFFFF">4. DASHBOARDS &amp; BUSINESS USERS</text>
 
-  <rect x="590" y="176" width="174" height="80" rx="5" fill="#EFF6FF" stroke="#1D4ED8"/>
-  <rect x="598" y="184" width="60" height="14" rx="3" fill="#1D4ED8"/><text x="628" y="194" text-anchor="middle" class="font badge" fill="#FFFFFF">NOTEBOOK</text>
-  <text x="598" y="212" class="mono item-mono" fill="#1E3A8A">nb_00_onprem_legacy_split</text>
-  <text x="598" y="228" class="font item" fill="#334155">Simulates on-prem SQL split:</text>
-  <text x="598" y="243" class="font item" fill="#334155">5/5 → 4/5 Bronze + 1/5 D365</text>
+  <!-- Zone 5: Bottom Automated Archive & Clean-Up Strip (y=720..884) -->
+  <rect x="34" y="720" width="1562" height="162" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <rect x="34" y="720" width="1562" height="32" rx="10" fill="#B45309"/>
+  <rect x="34" y="740" width="1562" height="12" fill="#B45309"/>
+  <text x="52" y="741" class="f zone-lbl" fill="#FFFFFF">AUTOMATED ARCHIVE &amp; D365 CLEAN-UP ROUTE  —  Keeps Dynamics 365 Lean (~1/5) While Keeping 100% History Safe in OneLake</text>
 
-  <!-- FOLDER 03: Pipelines (Top-Right of Core Workspace) -->
-  <rect x="790" y="144" width="450" height="180" rx="6" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.8"/>
-  <rect x="790" y="144" width="450" height="24" rx="6" fill="#0369A1"/>
-  <text x="800" y="160" class="font folder-hdr" fill="#FFFFFF">Folder: 03 - Pipelines  (Fabric Data Factory Orchestration)</text>
+  <!-- ==================== STEP CARDS: ZONE 1 (D365) ==================== -->
+  <!-- Step 1: D365 SQL Database -->
+  <rect x="48" y="210" width="212" height="154" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="70" cy="234" r="14" fill="#1D4ED8"/>
+  <text x="70" y="239" text-anchor="middle" class="f step-num">1</text>
+  <text x="92" y="232" class="f card-title">D365 Live Database</text>
+  <text x="92" y="248" class="f card-tag" fill="#1D4ED8">Dynamics 365 SQL</text>
+  <text x="62" y="274" class="f card-body">An agent creates or updates</text>
+  <text x="62" y="290" class="f card-body">a single policy (new sale,</text>
+  <text x="62" y="306" class="f card-body">renewal, or claim).</text>
+  <rect x="60" y="322" width="188" height="28" rx="5" fill="#EFF6FF"/>
+  <text x="154" y="340" text-anchor="middle" class="f card-tag" fill="#1E40AF">Holds active &amp; recent policies</text>
 
-  <rect x="802" y="176" width="426" height="64" rx="5" fill="#F0F9FF" stroke="#0284C7"/>
-  <rect x="810" y="184" width="54" height="14" rx="3" fill="#0284C7"/><text x="837" y="194" text-anchor="middle" class="font badge" fill="#FFFFFF">PIPELINE</text>
-  <text x="872" y="195" class="mono item-mono" fill="#0C4A6E">pl_seamless_sync</text>
-  <text x="1032" y="195" class="font item" fill="#0369A1">(Scheduled 15m / On-Demand)</text>
-  <text x="810" y="213" class="font item" fill="#334155">• Runs nb_sync_dataverse_to_onelake (incremental watermark / optional CDF)</text>
-  <text x="810" y="229" class="font item" fill="#334155">• Non-destructive MERGE only — never propagates Dataverse purge deletions</text>
+  <!-- Arrow 1 -> 2 -->
+  <line x1="154" y1="364" x2="154" y2="408" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <rect x="78" y="374" width="152" height="22" rx="11" fill="#DBEAFE" stroke="#93C5FD"/>
+  <text x="154" y="389" text-anchor="middle" class="f edge-pill" fill="#1E3A8A">Auto-captured change</text>
 
-  <rect x="802" y="248" width="426" height="66" rx="5" fill="#FFFBEB" stroke="#D97706"/>
-  <rect x="810" y="256" width="54" height="14" rx="3" fill="#D97706"/><text x="837" y="266" text-anchor="middle" class="font badge" fill="#FFFFFF">PIPELINE</text>
-  <text x="872" y="267" class="mono item-mono" fill="#78350F">pl_90d_archive_and_purge</text>
-  <text x="1062" y="267" class="font item" fill="#B45309">(Two-Phase Commit, dryRun=true)</text>
-  <text x="810" y="285" class="font item" fill="#334155">1) nb_sync → 2) nb_archive_90d_and_verify → 3) If VERIFIED_READY_FOR_PURGE</text>
-  <text x="810" y="301" class="font item" fill="#334155">   &amp; dryRun=false → Stamp PurgeReady / Purge D365 → 4) nb_reconcile_1of5_5of5</text>
+  <!-- Step 2: D365 Built-in Delta Copy -->
+  <rect x="48" y="416" width="212" height="142" rx="8" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="70" cy="440" r="14" fill="#1D4ED8"/>
+  <text x="70" y="445" text-anchor="middle" class="f step-num">2</text>
+  <text x="92" y="438" class="f card-title">D365 Delta Copy</text>
+  <text x="92" y="454" class="f card-tag" fill="#1D4ED8">Built-in Analytics Format</text>
+  <text x="62" y="480" class="f card-body">D365 automatically writes</text>
+  <text x="62" y="496" class="f card-body">that change into a fast, ready-</text>
+  <text x="62" y="512" class="f card-body">to-query copy inside D365.</text>
+  <text x="62" y="538" class="f card-tag" fill="#475569">No separate data lake export</text>
 
-  <!-- FOLDER 02: Notebooks (Middle-Right of Core Workspace) -->
-  <rect x="790" y="338" width="450" height="314" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
-  <rect x="790" y="338" width="450" height="24" rx="6" fill="#1D4ED8"/>
-  <text x="800" y="354" class="font folder-hdr" fill="#FFFFFF">Folder: 02 - Notebooks  (PySpark Medallion ETL — Default LH: lh_policy_unified)</text>
+  <!-- D365 Read-Only Historical Lookup Note at bottom of Zone 1 -->
+  <rect x="48" y="576" width="212" height="72" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="62" y="597" class="f card-tag" fill="#5B21B6">HISTORY LOOKUP IN D365</text>
+  <text x="62" y="615" class="f card-body">Agents can still view older</text>
+  <text x="62" y="631" class="f card-body">policies directly from OneLake.</text>
 
-  <rect x="802" y="370" width="426" height="60" rx="5" fill="#F0FDF4" stroke="#047857"/>
-  <rect x="810" y="378" width="60" height="14" rx="3" fill="#047857"/><text x="840" y="388" text-anchor="middle" class="font badge" fill="#FFFFFF">NOTEBOOK</text>
-  <text x="878" y="389" class="mono item-mono" fill="#064E3B">nb_load_legacy_4of5</text>
-  <text x="1068" y="389" class="font item" fill="#047857">(One-Time Take-On)</text>
-  <text x="810" y="407" class="font item" fill="#334155">Reads Files/legacy_4of5/*.jsonl → writes bronze_legacy_policies_4of5 (4,000)</text>
-  <text x="810" y="422" class="font item" fill="#334155">&amp; bronze_legacy_events_4of5 (12,000) directly into OneLake.</text>
+  <!-- ==================== STEP CARDS: ZONE 2 (FABRIC LINK & LEGACY) ==================== -->
+  <!-- Step 3: Fabric Link OneLake -->
+  <rect x="358" y="214" width="180" height="218" rx="8" fill="#FFFFFF" stroke="#2DD4BF" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="380" cy="238" r="14" fill="#0F766E"/>
+  <text x="380" y="243" text-anchor="middle" class="f step-num">3</text>
+  <text x="401" y="236" class="f card-title">OneLake Mirror</text>
+  <text x="401" y="252" class="f card-tag" fill="#0F766E">Power Platform Link</text>
+  <text x="372" y="280" class="f card-body">The native Link in Power</text>
+  <text x="372" y="296" class="f card-body">Platform exposes D365</text>
+  <text x="372" y="312" class="f card-body">delta tables straight into</text>
+  <text x="372" y="328" class="f card-body">Fabric OneLake.</text>
+  <rect x="370" y="346" width="156" height="72" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="380" y="364" class="f card-tag" fill="#991B1B">Live Mirror Only:</text>
+  <text x="380" y="381" class="f card-body" fill="#7F1D1D">If deleted in D365, it</text>
+  <text x="380" y="397" class="f card-body" fill="#7F1D1D">disappears here too.</text>
 
-  <rect x="802" y="438" width="426" height="64" rx="5" fill="#EFF6FF" stroke="#1D4ED8"/>
-  <rect x="810" y="446" width="60" height="14" rx="3" fill="#1D4ED8"/><text x="840" y="456" text-anchor="middle" class="font badge" fill="#FFFFFF">NOTEBOOK</text>
-  <text x="878" y="457" class="mono item-mono" fill="#1E3A8A">nb_sync_dataverse_to_onelake</text>
-  <text x="1096" y="457" class="font item" fill="#1D4ED8">(Continuous Sync)</text>
-  <text x="810" y="475" class="font item" fill="#334155">Reads shortcut_dv_* (filters IsDelete=false, normalizes "" → NULL) + Bronze 4/5</text>
-  <text x="810" y="491" class="font item" fill="#334155">→ MERGEs silver_*_5of5 → rebuilds gold_policies_unified, watermarks &amp; metrics.</text>
+  <!-- Legacy History Card (One-Time Route) -->
+  <rect x="358" y="522" width="180" height="126" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="380" cy="546" r="13" fill="#15803D"/>
+  <text x="380" y="550" text-anchor="middle" class="f step-num" style="font-size:11px">L1</text>
+  <text x="400" y="544" class="f card-title">Legacy Systems</text>
+  <text x="400" y="560" class="f card-tag" fill="#15803D">One-Time Take-On</text>
+  <text x="372" y="586" class="f card-body">Older closed policies (4/5)</text>
+  <text x="372" y="602" class="f card-body">load straight to OneLake,</text>
+  <text x="372" y="618" class="f card-body">skipping D365 completely.</text>
 
-  <rect x="802" y="510" width="426" height="64" rx="5" fill="#FFFBEB" stroke="#D97706"/>
-  <rect x="810" y="518" width="60" height="14" rx="3" fill="#D97706"/><text x="840" y="528" text-anchor="middle" class="font badge" fill="#FFFFFF">NOTEBOOK</text>
-  <text x="878" y="529" class="mono item-mono" fill="#78350F">nb_archive_90d_and_verify</text>
-  <text x="1086" y="529" class="font item" fill="#B45309">(Phase 1: Archive)</text>
-  <text x="810" y="547" class="font item" fill="#334155">Selects Expired/Cancelled &gt;90d → writes archive_*_cold → computes distributed</text>
-  <text x="810" y="563" class="font item" fill="#334155">SHA-256 → logs archive_audit_ledger &amp; writes Files/purge_manifests/&lt;batch&gt;.json.</text>
+  <!-- ==================== STEP CARDS: ZONE 3 (CORE FABRIC WORKSPACE) ==================== -->
+  <!-- Step 4: Live Shortcut (Bronze Entry) -->
+  <rect x="630" y="214" width="176" height="180" rx="8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="652" cy="238" r="14" fill="#0284C7"/>
+  <text x="652" y="243" text-anchor="middle" class="f step-num">4</text>
+  <text x="673" y="236" class="f card-title">Live Shortcut</text>
+  <text x="673" y="252" class="f card-tag" fill="#0369A1">Bronze Entry (Live)</text>
+  <text x="644" y="278" class="f card-body">A shortcut pulls the live</text>
+  <text x="644" y="294" class="f card-body">D365 table into our Core</text>
+  <text x="644" y="310" class="f card-body">Workspace with zero</text>
+  <text x="644" y="326" class="f card-body">extra files copied.</text>
+  <rect x="642" y="346" width="152" height="32" rx="5" fill="#F0F9FF"/>
+  <text x="718" y="366" text-anchor="middle" class="f card-tag" fill="#0369A1">Always shows live D365</text>
 
-  <rect x="802" y="582" width="426" height="60" rx="5" fill="#FAF5FF" stroke="#7C3AED"/>
-  <rect x="810" y="590" width="60" height="14" rx="3" fill="#7C3AED"/><text x="840" y="600" text-anchor="middle" class="font badge" fill="#FFFFFF">NOTEBOOK</text>
-  <text x="878" y="601" class="mono item-mono" fill="#4C1D95">nb_reconcile_1of5_5of5</text>
-  <text x="1064" y="601" class="font item" fill="#6D28D9">(Phase 2: Reconcile)</text>
-  <text x="810" y="619" class="font item" fill="#334155">Reads Files/purge_receipts/ → marks purged rows in_dataverse=false → verifies</text>
-  <text x="810" y="634" class="font item" fill="#334155">4 zero-loss invariants (EDGE89 kept, EDGE91 archived) → updates ledger RECONCILED.</text>
+  <!-- Legacy Step L2: Bronze Table (below Step 4) -->
+  <rect x="630" y="476" width="176" height="172" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="652" cy="500" r="13" fill="#15803D"/>
+  <text x="652" y="504" text-anchor="middle" class="f step-num" style="font-size:11px">L2</text>
+  <text x="672" y="498" class="f card-title">Bronze Table</text>
+  <text x="672" y="514" class="f card-tag" fill="#15803D">Raw Legacy History</text>
+  <text x="644" y="540" class="f card-body">Raw landing table holding</text>
+  <text x="644" y="556" class="f card-body">the 4/5 historical policies</text>
+  <text x="644" y="572" class="f card-body">loaded once from legacy</text>
+  <text x="644" y="588" class="f card-body">databases.</text>
+  <rect x="642" y="606" width="152" height="28" rx="5" fill="#F0FDF4"/>
+  <text x="718" y="624" text-anchor="middle" class="f card-tag" fill="#166534">Permanent raw backup</text>
 
-  <!-- FOLDER 01: Data (Left-Middle & Bottom-Left of Core Workspace) -->
-  <rect x="330" y="278" width="445" height="698" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
-  <rect x="330" y="278" width="445" height="24" rx="6" fill="#0D9488"/>
-  <text x="340" y="294" class="font folder-hdr" fill="#FFFFFF">Folder: 01 - Data  (Lakehouses, OneLake Shortcuts, Delta Tables &amp; SQL Views)</text>
+  <!-- Step 5: Sync Notebook (Bronze -> Silver) -->
+  <rect x="838" y="214" width="186" height="180" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" filter="url(#cardShadow)"/>
+  <circle cx="860" cy="238" r="14" fill="#1D4ED8"/>
+  <text x="860" y="243" text-anchor="middle" class="f step-num">5</text>
+  <text x="881" y="236" class="f card-title">Sync Notebook</text>
+  <text x="881" y="252" class="f card-tag" fill="#1D4ED8">Bronze → Silver Job</text>
+  <text x="852" y="278" class="f card-body">Picks up only new or</text>
+  <text x="852" y="294" class="f card-body">changed policies, cleans</text>
+  <text x="852" y="310" class="f card-body">them, and merges them</text>
+  <text x="852" y="326" class="f card-body">into Silver history.</text>
+  <rect x="850" y="346" width="162" height="32" rx="5" fill="#DBEAFE"/>
+  <text x="931" y="366" text-anchor="middle" class="f card-tag" fill="#1E3A8A">Adds/Updates — Never Deletes</text>
 
-  <!-- Lakehouse 1A: Managed Dataverse Fabric Link Lakehouse -->
-  <rect x="342" y="310" width="421" height="104" rx="5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.6"/>
-  <text x="352" y="328" class="mono item-mono" fill="#134E4A">lh_dataverse_link  (dataverse_&lt;org&gt;_cds2_workspace_...)</text>
-  <text x="352" y="343" class="font box-sub" fill="#0F766E">Managed by Link to Microsoft Fabric • Lakehouse + SQL Analytics Endpoint</text>
-  <rect x="352" y="352" width="58" height="14" rx="3" fill="#0D9488"/><text x="381" y="362" text-anchor="middle" class="font badge" fill="#FFFFFF">SHORTCUT</text>
-  <text x="416" y="363" class="mono item" fill="#134E4A">demo_policy</text>
-  <text x="515" y="363" class="font item" fill="#0F766E">→ zero-copy pointer to D365 Internal Delta Store</text>
-  <rect x="352" y="371" width="58" height="14" rx="3" fill="#0D9488"/><text x="381" y="381" text-anchor="middle" class="font badge" fill="#FFFFFF">SHORTCUT</text>
-  <text x="416" y="382" class="mono item" fill="#134E4A">demo_policyevent</text>
-  <text x="546" y="382" class="font item" fill="#0F766E">→ zero-copy pointer (1/5 operational only)</text>
-  <text x="352" y="402" class="font item" fill="#991B1B" font-weight="700">⚠ Read-only view of D365: purged rows become IsDelete=1 tombstones (NOT 5/5 archive)</text>
+  <!-- Step 6: Silver Layer (Complete 5/5 History) -->
+  <rect x="838" y="446" width="186" height="202" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <circle cx="860" cy="470" r="14" fill="#0F766E"/>
+  <text x="860" y="475" text-anchor="middle" class="f step-num">6</text>
+  <text x="881" y="468" class="f card-title">Silver Layer</text>
+  <text x="881" y="484" class="f card-tag" fill="#0F766E">Complete 5/5 History</text>
+  <text x="852" y="510" class="f card-body">Single, clean, permanent</text>
+  <text x="852" y="526" class="f card-body">record of every policy —</text>
+  <text x="852" y="542" class="f card-body">combining live D365 (1/5)</text>
+  <text x="852" y="558" class="f card-body">and legacy history (4/5).</text>
+  <rect x="850" y="576" width="162" height="58" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="860" y="594" class="f card-tag" fill="#065F46">Safe Forever:</text>
+  <text x="860" y="611" class="f card-body" fill="#064E3B">Stays 100% intact even</text>
+  <text x="860" y="626" class="f card-body" fill="#064E3B">after D365 clean-up.</text>
 
-  <!-- Lakehouse 1B: Durable Unified 5/5 Lakehouse -->
-  <rect x="342" y="424" width="421" height="540" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
-  <rect x="342" y="424" width="421" height="28" rx="5" fill="#B45309"/>
-  <text x="352" y="442" class="mono item-mono" fill="#FFFFFF">lh_policy_unified  (Durable 5/5 Medallion Lakehouse + SQL Endpoint)</text>
+  <!-- Step 7: Gold Layer (Reporting Ready) -->
+  <rect x="1056" y="294" width="178" height="252" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <circle cx="1078" cy="318" r="14" fill="#D97706"/>
+  <text x="1078" y="323" text-anchor="middle" class="f step-num">7</text>
+  <text x="1099" y="316" class="f card-title">Gold Layer</text>
+  <text x="1099" y="332" class="f card-tag" fill="#B45309">Reporting-Ready View</text>
+  <text x="1070" y="358" class="f card-body">Shapes the full 5/5 data</text>
+  <text x="1070" y="374" class="f card-body">into clear business KPIs,</text>
+  <text x="1070" y="390" class="f card-body">division splits, and audit</text>
+  <text x="1070" y="406" class="f card-body">summary tables.</text>
+  <rect x="1068" y="426" width="154" height="46" rx="6" fill="#FEF3C7"/>
+  <text x="1145" y="445" text-anchor="middle" class="f card-tag" fill="#92400E">1 Single Physical Copy</text>
+  <text x="1145" y="462" text-anchor="middle" class="f card-body" fill="#78350F">Powers all BI &amp; divisions</text>
+  <rect x="1068" y="484" width="154" height="46" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="1145" y="503" text-anchor="middle" class="f card-tag" fill="#0F172A">Your Policy Change</text>
+  <text x="1145" y="520" text-anchor="middle" class="f card-body">Lands here ready to view</text>
 
-  <!-- Sub-section 1: Shortcuts -->
-  <rect x="352" y="460" width="401" height="62" rx="4" fill="#F0FDFA" stroke="#0D9488"/>
-  <text x="360" y="475" class="font item" fill="#0F766E" font-weight="700">A. Inbound Shortcuts (/Tables — Zero-Copy from lh_dataverse_link)</text>
-  <rect x="360" y="482" width="58" height="14" rx="3" fill="#0D9488"/><text x="389" y="492" text-anchor="middle" class="font badge" fill="#FFFFFF">SHORTCUT</text>
-  <text x="424" y="493" class="mono item" fill="#134E4A">shortcut_dv_demo_policy</text>
-  <text x="598" y="493" class="font item" fill="#475569">(live 1/5 + IsDelete tombstones)</text>
-  <rect x="360" y="501" width="58" height="14" rx="3" fill="#0D9488"/><text x="389" y="511" text-anchor="middle" class="font badge" fill="#FFFFFF">SHORTCUT</text>
-  <text x="424" y="512" class="mono item" fill="#134E4A">shortcut_dv_demo_policyevent</text>
-  <text x="628" y="512" class="font item" fill="#475569">(live child events)</text>
+  <!-- ==================== STEP CARDS: ZONE 4 (CONSUMERS) ==================== -->
+  <!-- Step 8: Power BI Dashboard -->
+  <rect x="1340" y="210" width="238" height="162" rx="8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <circle cx="1362" cy="234" r="14" fill="#6D28D9"/>
+  <text x="1362" y="239" text-anchor="middle" class="f step-num">8</text>
+  <text x="1383" y="232" class="f card-title">Power BI Dashboards</text>
+  <text x="1383" y="248" class="f card-tag" fill="#6D28D9">Direct Lake Reporting</text>
+  <text x="1354" y="274" class="f card-body">Reads directly from the Gold</text>
+  <text x="1354" y="290" class="f card-body">layer in OneLake — your</text>
+  <text x="1354" y="306" class="f card-body">policy update appears live</text>
+  <text x="1354" y="322" class="f card-body">with no duplicate copies.</text>
+  <rect x="1352" y="336" width="214" height="24" rx="5" fill="#EDE9FE"/>
+  <text x="1459" y="352" text-anchor="middle" class="f card-tag" fill="#5B21B6">Executive &amp; Operational Views</text>
 
-  <!-- Sub-section 2: Bronze -->
-  <rect x="352" y="530" width="401" height="62" rx="4" fill="#F0FDF4" stroke="#047857"/>
-  <text x="360" y="545" class="font item" fill="#065F46" font-weight="700">B. Bronze Layer (One-Time 4/5 Migrated Legacy History)</text>
-  <rect x="360" y="552" width="44" height="14" rx="3" fill="#047857"/><text x="382" y="562" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="563" class="mono item" fill="#064E3B">bronze_legacy_policies_4of5</text>
-  <text x="612" y="563" class="font item" fill="#475569">(4,000 historical rows)</text>
-  <rect x="360" y="571" width="44" height="14" rx="3" fill="#047857"/><text x="382" y="581" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="582" class="mono item" fill="#064E3B">bronze_legacy_events_4of5</text>
-  <text x="612" y="582" class="font item" fill="#475569">(12,000 historical rows)</text>
+  <!-- Route B: Business Division Workspaces -->
+  <rect x="1340" y="394" width="238" height="126" rx="8" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="5,3" filter="url(#cardShadow)"/>
+  <text x="1356" y="418" class="f card-title">Division Workspaces</text>
+  <text x="1356" y="434" class="f card-tag" fill="#6D28D9">Zero-Copy OneLake Shortcuts</text>
+  <text x="1356" y="458" class="f card-body">Each business unit sees its</text>
+  <text x="1356" y="474" class="f card-body">own slice via a shortcut —</text>
+  <text x="1356" y="490" class="f card-body">stored once, governed per BU.</text>
 
-  <!-- Sub-section 3: Silver -->
-  <rect x="352" y="600" width="401" height="64" rx="4" fill="#EFF6FF" stroke="#1D4ED8"/>
-  <text x="360" y="615" class="font item" fill="#1E3A8A" font-weight="700">C. Silver Layer (Durable 5/5 Unified — CDF Enabled, Zero Purge Deletes)</text>
-  <rect x="360" y="622" width="44" height="14" rx="3" fill="#1D4ED8"/><text x="382" y="632" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="633" class="mono item" fill="#1E3A8A">silver_policies_5of5</text>
-  <text x="562" y="633" class="font item" fill="#475569">(4/5 + 1/5 merged by policy_number)</text>
-  <rect x="360" y="641" width="44" height="14" rx="3" fill="#1D4ED8"/><text x="382" y="651" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="652" class="mono item" fill="#1E3A8A">silver_policy_events_5of5</text>
-  <text x="596" y="652" class="font item" fill="#475569">(14,200+ events merged)</text>
+  <!-- Route C: Self-Service / AI -->
+  <rect x="1340" y="540" width="238" height="108" rx="8" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="5,3" filter="url(#cardShadow)"/>
+  <text x="1356" y="564" class="f card-title">Ad-Hoc Analytics &amp; AI</text>
+  <text x="1356" y="580" class="f card-tag" fill="#6D28D9">Future-Ready 5/5 History</text>
+  <text x="1356" y="604" class="f card-body">Full history is ready for SQL,</text>
+  <text x="1356" y="620" class="f card-body">data science, and AI without</text>
+  <text x="1356" y="636" class="f card-body">impacting D365 speed.</text>
 
-  <!-- Sub-section 4: Gold & SQL View -->
-  <rect x="352" y="672" width="401" height="86" rx="4" fill="#FEF3C7" stroke="#D97706"/>
-  <text x="360" y="687" class="font item" fill="#78350F" font-weight="700">D. Gold Layer &amp; SQL View (Direct Lake BI + Shortcuts + D365 Virtual Table)</text>
-  <rect x="360" y="694" width="44" height="14" rx="3" fill="#B45309"/><text x="382" y="704" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="705" class="mono item" fill="#78350F">gold_policies_unified</text>
-  <text x="572" y="705" class="font item" fill="#78350F">(5,000+ rows: tier + lifecycle_bucket)</text>
-  <rect x="360" y="713" width="44" height="14" rx="3" fill="#B45309"/><text x="382" y="723" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="724" class="mono item" fill="#78350F">gold_footprint_metrics</text>
-  <text x="572" y="724" class="font item" fill="#78350F">(Pre/Post-purge 1/5 vs 5/5 trend)</text>
-  <rect x="360" y="732" width="58" height="14" rx="3" fill="#6D28D9"/><text x="389" y="742" text-anchor="middle" class="font badge" fill="#FFFFFF">SQL VIEW</text>
-  <text x="424" y="743" class="mono item" fill="#4C1D95">dbo.vw_archived_policies_readonly</text>
-  <text x="646" y="743" class="font item" fill="#5B21B6">(in_dataverse=0)</text>
+  <!-- ==================== ZONE 5 CARDS: ARCHIVE & CLEAN-UP LOOP ==================== -->
+  <!-- Step A: Archive & Verify Notebook -->
+  <rect x="796" y="768" width="268" height="98" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="820" cy="792" r="13" fill="#B45309"/>
+  <text x="820" y="797" text-anchor="middle" class="f step-num">A</text>
+  <text x="842" y="792" class="f card-title">Archive &amp; Verify Notebook</text>
+  <text x="810" y="816" class="f card-body">Finds closed policies past your</text>
+  <text x="810" y="832" class="f card-body">business retention rule, copies them</text>
+  <text x="810" y="848" class="f card-body">to archive, and checks 100% match.</text>
 
-  <!-- Sub-section 5: Cold Archive, Audit Ledger & Control -->
-  <rect x="352" y="766" width="401" height="120" rx="4" fill="#FEF2F2" stroke="#B91C1C"/>
-  <text x="360" y="781" class="font item" fill="#7F1D1D" font-weight="700">E. 90-Day Cold Archive, SHA-256 Ledger &amp; Sync Control Tables</text>
-  <rect x="360" y="788" width="44" height="14" rx="3" fill="#B91C1C"/><text x="382" y="798" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="799" class="mono item" fill="#7F1D1D">archive_policies_cold</text>
-  <text x="568" y="799" class="font item" fill="#475569">(partitioned by archive_year_month)</text>
-  <rect x="360" y="807" width="44" height="14" rx="3" fill="#B91C1C"/><text x="382" y="817" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="818" class="mono item" fill="#7F1D1D">archive_policy_events_cold</text>
-  <text x="598" y="818" class="font item" fill="#475569">(archived child events)</text>
-  <rect x="360" y="826" width="44" height="14" rx="3" fill="#B91C1C"/><text x="382" y="836" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="837" class="mono item" fill="#7F1D1D">archive_audit_ledger</text>
-  <text x="562" y="837" class="font item" fill="#475569">(SHA-256 gate + RECONCILED status)</text>
-  <rect x="360" y="845" width="44" height="14" rx="3" fill="#475569"/><text x="382" y="855" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="856" class="mono item" fill="#1E293B">sync_control_watermarks</text>
-  <text x="578" y="856" class="font item" fill="#475569">(high-water marks: policy + event)</text>
-  <rect x="360" y="864" width="44" height="14" rx="3" fill="#475569"/><text x="382" y="874" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="410" y="875" class="mono item" fill="#1E293B">sync_run_log</text>
-  <text x="506" y="875" class="font item" fill="#475569">(run history, row counts &amp; freshness gate)</text>
+  <!-- Step B: Cold Archive & Audit Log -->
+  <rect x="460" y="768" width="268" height="98" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="484" cy="792" r="13" fill="#B45309"/>
+  <text x="484" y="797" text-anchor="middle" class="f step-num">B</text>
+  <text x="506" y="792" class="f card-title">Cold Archive &amp; Audit Log</text>
+  <text x="474" y="816" class="f card-body">Low-cost permanent OneLake storage</text>
+  <text x="474" y="832" class="f card-body">plus a verification receipt proving</text>
+  <text x="474" y="848" class="f card-body">every single record is safely saved.</text>
 
-  <!-- Sub-section 6: Unmanaged Files -->
-  <rect x="352" y="894" width="401" height="60" rx="4" fill="#F8FAFC" stroke="#64748B"/>
-  <text x="360" y="909" class="font item" fill="#334155" font-weight="700">F. OneLake Unmanaged Files (/Files — Handoff Artifacts)</text>
-  <rect x="360" y="917" width="42" height="14" rx="3" fill="#64748B"/><text x="381" y="927" text-anchor="middle" class="font badge" fill="#FFFFFF">FILES</text>
-  <text x="408" y="928" class="mono item" fill="#334155">Files/legacy_4of5/</text>
-  <text x="536" y="928" class="font item" fill="#64748B">(initial 4/5 JSONL / CSV take-on)</text>
-  <rect x="360" y="935" width="42" height="14" rx="3" fill="#64748B"/><text x="381" y="945" text-anchor="middle" class="font badge" fill="#FFFFFF">FILES</text>
-  <text x="408" y="946" class="mono item" fill="#334155">Files/purge_manifests/</text>
-  <text x="562" y="946" class="mono item" fill="#334155">&amp; Files/purge_receipts/</text>
+  <!-- Step C: Verified D365 Clean-Up -->
+  <rect x="58" y="768" width="330" height="98" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <circle cx="82" cy="792" r="13" fill="#B91C1C"/>
+  <text x="82" y="797" text-anchor="middle" class="f step-num">C</text>
+  <text x="104" y="792" class="f card-title">Verified D365 Clean-Up</text>
+  <text x="72" y="816" class="f card-body">Only after Step B confirms 100% match are</text>
+  <text x="72" y="832" class="f card-body">aged policies removed from Dynamics 365</text>
+  <text x="72" y="848" class="f card-body">to free space — history stays in OneLake.</text>
 
-  <!-- FOLDER 04: Reporting (Bottom-Right of Core Workspace) -->
-  <rect x="790" y="666" width="450" height="206" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
-  <rect x="790" y="666" width="450" height="24" rx="6" fill="#6D28D9"/>
-  <text x="800" y="682" class="font folder-hdr" fill="#FFFFFF">Folder: 04 - Reporting  (Zero-Copy Power BI Direct Lake Layer)</text>
+  <!-- Right-side Summary Box in Zone 5 -->
+  <rect x="1108" y="768" width="468" height="98" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="1126" y="791" class="f card-title" fill="#92400E">Why This Design Works So Cleanly</text>
+  <text x="1126" y="814" class="f card-body">• <tspan font-weight="700" fill="#0F172A">Zero Data Loss:</tspan> Clean-up never runs until OneLake confirms every row.</text>
+  <text x="1126" y="833" class="f card-body">• <tspan font-weight="700" fill="#0F172A">Your Business Rules:</tspan> Archive timing is configured per division or product.</text>
+  <text x="1126" y="852" class="f card-body">• <tspan font-weight="700" fill="#0F172A">Fast D365, Full History:</tspan> D365 stays lean while OneLake keeps 100%.</text>
 
-  <rect x="802" y="698" width="426" height="76" rx="5" fill="#F5F3FF" stroke="#7C3AED"/>
-  <rect x="810" y="706" width="74" height="14" rx="3" fill="#6D28D9"/><text x="847" y="716" text-anchor="middle" class="font badge" fill="#FFFFFF">DIRECT LAKE</text>
-  <text x="892" y="717" class="mono item-mono" fill="#4C1D95">sm_policy_platform_5of5</text>
-  <text x="1076" y="717" class="font item" fill="#6D28D9">(Semantic Model)</text>
-  <text x="810" y="735" class="font item" fill="#334155">Reads Delta Parquet directly from lh_policy_unified (no Import copy):</text>
-  <text x="810" y="751" class="mono item" fill="#4C1D95">gold_policies_unified • gold_footprint_metrics • archive_audit_ledger</text>
-  <text x="810" y="766" class="mono item" fill="#4C1D95">silver_policy_events_5of5 • sync_run_log  (+ 14 DAX KPI measures)</text>
+  <!-- ==================== FLOW ARROWS (CLEAN CORRIDORS, ZERO OVERLAP) ==================== -->
+  <!-- 2 (D365 Delta) -> 3 (OneLake Mirror) through wide corridor x=274..344 -->
+  <path d="M 260 488 L 309 488 L 309 312 L 355 312" fill="none" stroke="#1D4ED8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <rect x="266" y="380" width="86" height="44" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+  <text x="309" y="396" text-anchor="middle" class="f edge-pill" fill="#0F766E">Power</text>
+  <text x="309" y="408" text-anchor="middle" class="f edge-pill" fill="#0F766E">Platform</text>
+  <text x="309" y="420" text-anchor="middle" class="f edge-pill" fill="#0F766E">Link</text>
 
-  <rect x="802" y="782" width="426" height="80" rx="5" fill="#FAF5FF" stroke="#6D28D9"/>
-  <rect x="810" y="790" width="54" height="14" rx="3" fill="#7C3AED"/><text x="837" y="800" text-anchor="middle" class="font badge" fill="#FFFFFF">REPORT</text>
-  <text x="872" y="801" class="mono item-mono" fill="#4C1D95">rpt_d365_onelake_policy_platform</text>
-  <text x="1104" y="801" class="font item" fill="#6D28D9">(4-Page PBIR)</text>
-  <text x="810" y="819" class="font item" fill="#334155">• Page 1: 1/5 vs 5/5 Footprint KPIs, Division Split &amp; Pre/Post-Purge Trend</text>
-  <text x="810" y="835" class="font item" fill="#334155">• Page 2: Live Sync &amp; Delta Monitor (POL-DELTA-* + Canaries + Run Log)</text>
-  <text x="810" y="851" class="font item" fill="#334155">• Page 3: 90-Day SHA-256 Audit Trail  |  • Page 4: Multi-Division 5/5 Portfolio</text>
+  <!-- 3 (OneLake Mirror) -> 4 (Live Shortcut) through corridor x=552..612 -->
+  <line x1="538" y1="306" x2="627" y2="306" stroke="#1D4ED8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <rect x="550" y="274" width="64" height="23" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.3"/>
+  <text x="582" y="289" text-anchor="middle" class="f edge-pill" fill="#0369A1">Shortcut</text>
 
-  <!-- FOLDER 05: Apps and Functions -->
-  <rect x="790" y="886" width="450" height="90" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <rect x="790" y="886" width="450" height="24" rx="6" fill="#475569"/>
-  <text x="800" y="902" class="font folder-hdr" fill="#FFFFFF">Folder: 05 - Apps and Functions  (Optional On-Demand D365 Write-Back)</text>
-  <text x="804" y="928" class="mono item-mono" fill="#0F172A">dataverse_on_demand_upsert.py</text>
-  <text x="1026" y="928" class="font item" fill="#475569">(Fabric User Data Function — Python 3.11)</text>
-  <text x="804" y="946" class="font item" fill="#334155">• Optional pattern for interactive write-back to D365 Web API (Entra OAuth), or use</text>
-  <text x="804" y="962" class="font item" fill="#334155">  Fabric Data Factory Dataverse Copy Activity (Upsert) for batch write-back.</text>
+  <!-- 4 (Live Shortcut) -> 5 (Sync Notebook) -->
+  <line x1="806" y1="306" x2="835" y2="306" stroke="#1D4ED8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
 
-  <!-- ==================== RIGHT LANE: DIVISION CONSUMER WORKSPACE ==================== -->
-  <rect x="1282" y="102" width="258" height="888" rx="8" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.2"/>
-  <rect x="1282" y="102" width="258" height="46" rx="8" fill="#6D28D9"/>
-  <text x="1294" y="122" class="font ws-hdr" fill="#FFFFFF">FABRIC WORKSPACE 2</text>
-  <text x="1294" y="139" class="mono item" fill="#EDE9FE">ws-division-auto-analytics</text>
+  <!-- 5 (Sync Notebook) -> 6 (Silver Layer) -->
+  <line x1="931" y1="394" x2="931" y2="443" stroke="#1D4ED8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <rect x="862" y="407" width="138" height="22" rx="11" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="931" y="422" text-anchor="middle" class="f edge-pill" fill="#1E3A8A">Merges changes</text>
 
-  <!-- Division Folder 01 - Data -->
-  <rect x="1296" y="164" width="230" height="240" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
-  <rect x="1296" y="164" width="230" height="24" rx="6" fill="#7C3AED"/>
-  <text x="1306" y="180" class="font folder-hdr" fill="#FFFFFF">Folder: 01 - Data</text>
+  <!-- L1 (Legacy Systems) -> L2 (Bronze Table) through corridor x=552..612 -->
+  <line x1="538" y1="582" x2="627" y2="582" stroke="#15803D" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrGreen)"/>
+  <rect x="548" y="550" width="68" height="23" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.3"/>
+  <text x="582" y="565" text-anchor="middle" class="f edge-pill" fill="#15803D">One-time</text>
 
-  <text x="1306" y="206" class="mono item-mono" fill="#4C1D95">lh_division_auto</text>
-  <text x="1306" y="221" class="font box-sub" fill="#6D28D9">Lakehouse + SQL Analytics Endpoint</text>
+  <!-- L2 (Bronze Table) -> 6 (Silver Layer) -->
+  <line x1="806" y1="566" x2="835" y2="566" stroke="#15803D" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrGreen)"/>
 
-  <rect x="1306" y="232" width="210" height="72" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
-  <rect x="1314" y="240" width="58" height="14" rx="3" fill="#0D9488"/><text x="1343" y="250" text-anchor="middle" class="font badge" fill="#FFFFFF">SHORTCUT</text>
-  <text x="1314" y="268" class="mono item-mono" fill="#134E4A">gold_policies_unified</text>
-  <text x="1314" y="284" class="font item" fill="#0F766E">Zero-copy OneLake shortcut to</text>
-  <text x="1314" y="297" class="font item" fill="#0F766E">ws-d365-policy-core/lh_policy_unified</text>
+  <!-- 6 (Silver Layer) -> 7 (Gold Layer) -->
+  <path d="M 1024 510 L 1040 510 L 1040 420 L 1053 420" fill="none" stroke="#1D4ED8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
 
-  <text x="1306" y="324" class="font item" fill="#334155" font-weight="700">What Division Analysts See:</text>
-  <text x="1306" y="340" class="font item" fill="#334155">• Full 5,000+ unified 5/5 history</text>
-  <text x="1306" y="356" class="font item" fill="#334155">• Live POL-DELTA-* updates</text>
-  <text x="1306" y="372" class="font item" fill="#334155">  immediately after pl_seamless_sync</text>
-  <text x="1306" y="388" class="font item" fill="#334155">• Zero ETL or data copying needed</text>
+  <!-- 7 (Gold Layer) -> 8 (Power BI Dashboards) through wide corridor x=1250..1322 -->
+  <path d="M 1234 360 L 1286 360 L 1286 290 L 1337 290" fill="none" stroke="#1D4ED8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <rect x="1250" y="314" width="72" height="23" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.3"/>
+  <text x="1286" y="329" text-anchor="middle" class="f edge-pill" fill="#6D28D9">Direct Lake</text>
 
-  <!-- Multi-BU Governance Card -->
-  <rect x="1296" y="424" width="230" height="220" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.5"/>
-  <text x="1308" y="446" class="font box-title" fill="#4C1D95">Zero-Copy Multi-BU Pattern</text>
-  <line x1="1308" y1="455" x2="1514" y2="455" stroke="#EDE9FE"/>
-  <text x="1308" y="475" class="font item" fill="#334155" font-weight="700">Repeat for every business unit:</text>
-  <text x="1308" y="494" class="mono item" fill="#4C1D95">• ws-division-auto-analytics</text>
-  <text x="1308" y="510" class="mono item" fill="#64748B">• ws-division-fleet-analytics</text>
-  <text x="1308" y="526" class="mono item" fill="#64748B">• ws-division-warranty-analytics</text>
-  <text x="1308" y="542" class="mono item" fill="#64748B">• ws-division-specialty-analytics</text>
-  <line x1="1308" y1="554" x2="1514" y2="554" stroke="#EDE9FE"/>
-  <text x="1308" y="573" class="font item" fill="#065F46" font-weight="700">✓ Storage billed ONCE in Core</text>
-  <text x="1308" y="590" class="font item" fill="#1E3A8A" font-weight="700">✓ Compute billed to Consumer</text>
-  <text x="1308" y="607" class="font item" fill="#4C1D95" font-weight="700">✓ Scoped OneLake RBAC / RLS</text>
-  <text x="1308" y="624" class="font item" fill="#475569">✓ Open Iceberg V2 / S3 exit ramp</text>
+  <!-- 7 (Gold Layer) -> Division Workspaces -->
+  <path d="M 1234 456 L 1337 456" fill="none" stroke="#6D28D9" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#arrPurple)"/>
+  <rect x="1254" y="426" width="64" height="22" rx="6" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.3"/>
+  <text x="1286" y="441" text-anchor="middle" class="f edge-pill" fill="#6D28D9">Shortcut</text>
 
-  <!-- SQL Verification Scripts Card -->
-  <rect x="1296" y="666" width="230" height="206" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
-  <rect x="1296" y="666" width="230" height="24" rx="6" fill="#0284C7"/>
-  <text x="1306" y="682" class="font folder-hdr" fill="#FFFFFF">SQL Endpoint Verification Kit</text>
-  <text x="1308" y="708" class="font item" fill="#334155">Run directly on lh_policy_unified</text>
-  <text x="1308" y="723" class="font item" fill="#334155">or lh_division_auto SQL Endpoint:</text>
-  <text x="1308" y="746" class="mono item-mono" fill="#0369A1">footprint_kpis.sql</text>
-  <text x="1308" y="761" class="font item" fill="#475569">1/5 vs 5/5 KPIs &amp; audit ledger</text>
-  <text x="1308" y="784" class="mono item-mono" fill="#0369A1">verify_baseline.sql</text>
-  <text x="1308" y="799" class="font item" fill="#475569">DEMO01 / EDGE89 / EDGE91 proofs</text>
-  <text x="1308" y="822" class="mono item-mono" fill="#0369A1">verify_ongoing_deltas.sql</text>
-  <text x="1308" y="837" class="font item" fill="#475569">All 7 live POL-DELTA-* categories</text>
-  <text x="1308" y="858" class="font item" fill="#065F46" font-weight="700">All filter COALESCE(IsDelete,0)=0</text>
+  <!-- 7 (Gold Layer) -> Ad-Hoc Analytics & AI -->
+  <path d="M 1234 512 L 1286 512 L 1286 594 L 1337 594" fill="none" stroke="#6D28D9" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrPurple)"/>
 
-  <!-- Quick Ratio Summary Card -->
-  <rect x="1296" y="886" width="230" height="90" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
-  <text x="1308" y="907" class="font box-title" fill="#78350F">Verified Demo Footprint</text>
-  <text x="1308" y="926" class="font item" fill="#1E3A8A" font-weight="700">Dataverse (1/5): 900+ live (~18%)</text>
-  <text x="1308" y="944" class="font item" fill="#065F46" font-weight="700">OneLake (5/5): 5,000+ total (100%)</text>
-  <text x="1308" y="962" class="font item" fill="#B45309" font-weight="700">Capacity Avoided: ~82% • 0% Loss</text>
+  <!-- Read-Only History Lookup from Gold back to D365 Lookup Box (clean horizontal channel y=690) -->
+  <path d="M 1145 546 L 1145 690 L 154 690 L 154 651" fill="none" stroke="#6D28D9" stroke-width="2.4" stroke-dasharray="5,4" marker-end="url(#arrPurple)"/>
+  <rect x="336" y="678" width="234" height="23" rx="11" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.3"/>
+  <text x="453" y="693" text-anchor="middle" class="f edge-pill" fill="#5B21B6">Read-only lookup back into D365</text>
 
-  <!-- ==================== CONNECTING ARROWS (DATA LINEAGE) ==================== -->
-  <!-- 1. Data Generators -> D365 OLTP -->
-  <path d="M 154 362 L 154 385" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <!-- 6 (Silver Layer) -> A (Archive & Verify Notebook) — pill placed cleanly to the right of line, above Zone 5 -->
+  <line x1="931" y1="648" x2="931" y2="765" stroke="#B45309" stroke-width="3" marker-end="url(#arrAmber)"/>
+  <rect x="942" y="678" width="182" height="23" rx="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="1033" y="693" text-anchor="middle" class="f edge-pill" fill="#92400E">Aged policies past cutoff</text>
 
-  <!-- 2. Data Generators (4/5 JSONL) -> lh_policy_unified Files/legacy_4of5 (via clean left gutter) -->
-  <path d="M 274 202 L 298 202 L 298 925 L 349 925" fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrGreen)"/>
+  <!-- A -> B (Cold Archive & Audit Log) -->
+  <line x1="796" y1="817" x2="731" y2="817" stroke="#B45309" stroke-width="3" marker-end="url(#arrAmber)"/>
+  <text x="762" y="806" text-anchor="middle" class="f edge-pill" fill="#92400E">Verify</text>
 
-  <!-- 3. D365 Internal Delta Store -> lh_dataverse_link (Fabric Link Zero-Copy Shortcut) -->
-  <path d="M 264 584 L 292 584 L 292 362 L 339 362" fill="none" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arrTeal)"/>
-  <rect x="275" y="458" width="38" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488"/>
-  <text x="294" y="471" text-anchor="middle" class="font badge" fill="#0F766E">Fabric</text>
-  <text x="294" y="481" text-anchor="middle" class="font badge" fill="#0F766E">Link</text>
+  <!-- B -> C (Verified D365 Clean-Up) -->
+  <line x1="460" y1="817" x2="391" y2="817" stroke="#B45309" stroke-width="3" marker-end="url(#arrAmber)"/>
+  <text x="424" y="806" text-anchor="middle" class="f edge-pill" fill="#92400E">Approved</text>
 
-  <!-- 4. lh_dataverse_link -> lh_policy_unified Inbound Shortcuts -->
-  <path d="M 552 414 L 552 457" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrTeal)"/>
+  <!-- C -> D365 Live Database (clean return route up left gutter x=16) -->
+  <path d="M 58 817 L 16 817 L 16 286 L 45 286" fill="none" stroke="#B45309" stroke-width="2.8" marker-end="url(#arrAmber)"/>
 
-  <!-- 5. pl_seamless_sync / pl_90d -> Folder 02 Notebooks -->
-  <path d="M 1015 324 L 1015 335" fill="none" stroke="#0369A1" stroke-width="2.2" marker-end="url(#arrBlue)"/>
-
-  <!-- 6. Notebooks <-> lh_policy_unified (Read Shortcuts/Bronze -> Write Silver/Gold/Cold) -->
-  <path d="M 790 470 L 766 470" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
-  <path d="M 790 542 L 766 542" fill="none" stroke="#B45309" stroke-width="2.2" marker-end="url(#arrAmber)"/>
-  <path d="M 790 614 L 766 614" fill="none" stroke="#6D28D9" stroke-width="2.2" marker-end="url(#arrPurple)"/>
-
-  <!-- 7. lh_policy_unified Gold/Ledger/Silver -> sm_policy_platform_5of5 (Direct Lake) -->
-  <path d="M 763 722 L 799 722" fill="none" stroke="#6D28D9" stroke-width="2.4" marker-end="url(#arrPurple)"/>
-
-  <!-- 8. lh_policy_unified Gold -> ws-division-auto-analytics lh_division_auto Shortcut -->
-  <path d="M 753 702 L 780 702 L 780 658 L 1268 658 L 1268 268 L 1303 268" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arrTeal)"/>
-  <rect x="1244" y="446" width="46" height="30" rx="4" fill="#CCFBF1" stroke="#0D9488"/>
-  <text x="1267" y="459" text-anchor="middle" class="font badge" fill="#0F766E">OneLake</text>
-  <text x="1267" y="470" text-anchor="middle" class="font badge" fill="#0F766E">Shortcut</text>
-
-  <!-- 9. Purge Manifests -> Verified Purge Runner -> Dataverse DELETE -> Purge Receipts -->
-  <path d="M 352 945 L 298 945 L 298 800 L 277 800" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrRed)"/>
-  <path d="M 154 718 L 154 695" fill="none" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arrRed)"/>
-
-  <!-- 10. SQL View dbo.vw_archived_policies_readonly -> Optional D365 Virtual Table -->
-  <path d="M 352 742 L 306 742 L 306 655 L 267 655" fill="none" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrPurple)"/>
-
-  <!-- ==================== FOOTER LEGEND BAR ==================== -->
-  <rect x="20" y="1002" width="1520" height="44" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
-  <text x="36" y="1028" class="font foot" font-weight="700">Legend:</text>
-  <rect x="98" y="1016" width="44" height="16" rx="3" fill="#047857"/><text x="120" y="1027" text-anchor="middle" class="font badge" fill="#FFFFFF">DELTA</text>
-  <text x="148" y="1028" class="font foot">Managed Delta Table</text>
-
-  <rect x="296" y="1016" width="58" height="16" rx="3" fill="#0D9488"/><text x="325" y="1027" text-anchor="middle" class="font badge" fill="#FFFFFF">SHORTCUT</text>
-  <text x="360" y="1028" class="font foot">Zero-Copy OneLake Shortcut</text>
-
-  <rect x="546" y="1016" width="58" height="16" rx="3" fill="#6D28D9"/><text x="575" y="1027" text-anchor="middle" class="font badge" fill="#FFFFFF">SQL VIEW</text>
-  <text x="610" y="1028" class="font foot">SQL Endpoint View</text>
-
-  <rect x="742" y="1016" width="44" height="16" rx="3" fill="#64748B"/><text x="764" y="1027" text-anchor="middle" class="font badge" fill="#FFFFFF">FILES</text>
-  <text x="792" y="1028" class="font foot">OneLake Files</text>
-
-  <rect x="898" y="1016" width="60" height="16" rx="3" fill="#1D4ED8"/><text x="928" y="1027" text-anchor="middle" class="font badge" fill="#FFFFFF">NOTEBOOK</text>
-  <text x="964" y="1028" class="font foot">PySpark Notebook</text>
-
-  <rect x="1096" y="1016" width="54" height="16" rx="3" fill="#0284C7"/><text x="1123" y="1027" text-anchor="middle" class="font badge" fill="#FFFFFF">PIPELINE</text>
-  <text x="1156" y="1028" class="font foot">Fabric Pipeline</text>
-
-  <rect x="1266" y="1016" width="74" height="16" rx="3" fill="#6D28D9"/><text x="1303" y="1027" text-anchor="middle" class="font badge" fill="#FFFFFF">DIRECT LAKE</text>
-  <text x="1346" y="1028" class="font foot">Power BI Direct Lake Model/Report</text>
+  <!-- ==================== FOOTER ==================== -->
+  <rect x="34" y="898" width="1562" height="52" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <text x="54" y="920" class="f note-txt"><tspan font-weight="700" fill="#0B2545">How to trace a single policy change:</tspan> Start at Step 1 (a policy saved in Dynamics 365) and follow the solid blue arrows through Steps 2 to 8 to see how that change flows through Fabric into Power BI automatically.</text>
+  <text x="54" y="939" class="f note-txt"><tspan font-weight="700" fill="#0B2545">Other routes:</tspan> Legacy 4/5 history (green) loads once into OneLake; aged policies (amber) are archived and 100% verified before cleaning up D365; divisions and D365 history lookups (purple) read the same single copy.</text>
 </svg>
