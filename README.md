@@ -2,6 +2,8 @@
 
 > **Executive Overview** · See **[TECHNICAL.md](./TECHNICAL.md)** for engineering internals & CLI setup, and **[SECURITY.md](./SECURITY.md)** for the complete security pillars & threat model.
 
+- **Adapting this solution:** [Customisation guide](./Customisation.md) for table-specific lifecycle rules, migration planning, AI-assisted delivery, and QA/UAT release gates.
+
 ---
 
 ## 1. Purpose of This Project
